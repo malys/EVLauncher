@@ -6,6 +6,20 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-11-29
+
+### Changed
+
+- **"EVSuite" is now "Catalogue".**
+- **Updates install on confirmation.** A confirmed download installs itself through Android's
+  package installer once its signer is verified again; without the permission, or when Android
+  refuses, the verified APK is exported for a manual install as before.
+
+### Added
+
+- **Log to USB stick.** "Send to server" gains a USB stick button: the same log, written to the
+  stick's root or this app's folder on it.
+
 ## [2.8.0] - 2026-11-27
 
 ### Added
