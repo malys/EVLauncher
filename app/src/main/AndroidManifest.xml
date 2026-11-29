@@ -3,6 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Needed on API 30+ to enumerate every launchable app for the drawer. -->
+    <!-- Log export onto the USB stick's root ("USB stick" in Send to server), as MG4Link does.
+         Signature-level: held by the platform-signed build; without it the log goes to this
+         app's folder on the stick. -->
+    <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE"
+        tools:ignore="ProtectedPermissions" />
+
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
