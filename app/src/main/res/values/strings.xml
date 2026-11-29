@@ -112,7 +112,7 @@
     <string name="update_already_downloaded">Already downloaded</string>
     <string name="update_rejected">Update rejected</string>
 
-    <string name="suite_title">EVSuite</string>
+    <string name="suite_title">Catalogue</string>
     <string name="suite_repository">Release source</string>
     <string name="suite_refresh">Refresh</string>
     <string name="suite_online_ready">Manual updates · checked on request · no automatic installation</string>
@@ -146,6 +146,9 @@
     <string name="suite_download_saved">APK saved. To install: park the car, open Files, select the APK, review Android’s prompt, then tap Install.</string>
     <string name="suite_save_failed">The APK could not be saved. Choose another location and try again.</string>
     <string name="suite_no_file_picker">No file manager is available to save the APK. Install one, then try again.</string>
+    <string name="suite_installing">Installing %1$s…</string>
+    <string name="suite_install_done">%1$s installed.</string>
+    <string name="suite_auto_install_help">Confirming installs the update directly. If the car refuses, the APK is saved for a manual install instead.</string>
     <string name="suite_manual_install_help">Installation is always manual. Park the car, open Files, select the downloaded APK, review the app name and permissions, then tap Install. Old temporary EVSuite APKs are deleted automatically.</string>
     <string name="about_action">About</string>
     <string name="about_title">About EVLauncher</string>
@@ -165,6 +168,9 @@
     <string name="service_mode_app_disabled">Disabled (service mode)</string>
     <string name="diag_send">Send to server</string>
     <string name="diag_send_message">The app log goes to this address, over HTTPS. Nothing else is sent.</string>
+    <string name="diag_usb">USB stick</string>
+    <string name="diag_usb_ok">Log saved: %1$s</string>
+    <string name="diag_usb_none">No USB stick took the log.</string>
     <string name="diag_send_confirm">Send</string>
     <string name="diag_send_refused">Address refused: %1$s</string>
     <string name="diag_send_ok">Log sent</string>

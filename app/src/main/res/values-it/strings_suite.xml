@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="suite_title">EVSuite</string>
+    <string name="suite_title">Catalogo</string>
     <string name="suite_repository">Fonte delle versioni</string>
     <string name="suite_refresh">Aggiorna</string>
     <string name="suite_online_ready">Release GitHub · verifica della firma attiva</string>
@@ -33,6 +33,9 @@
     <string name="suite_download_saved">APK salvato. Per installarlo: parcheggia il veicolo, apri File, seleziona l’APK, controlla la richiesta Android e tocca Installa.</string>
     <string name="suite_save_failed">Impossibile salvare l’APK. Scegli un’altra posizione e riprova.</string>
     <string name="suite_no_file_picker">Nessun gestore di file disponibile per salvare l’APK. Installane uno e riprova.</string>
+    <string name="suite_installing">Installazione di %1$s…</string>
+    <string name="suite_install_done">%1$s installato.</string>
+    <string name="suite_auto_install_help">Confermando, l’aggiornamento si installa direttamente. Se l’auto lo rifiuta, l’APK viene salvato per l’installazione manuale.</string>
     <string name="suite_manual_install_help">L’installazione è sempre manuale. Parcheggia il veicolo, apri File, seleziona l’APK scaricato, controlla nome e autorizzazioni e tocca Installa. Gli APK EVSuite temporanei vengono eliminati automaticamente.</string>
     <string name="service_mode_on">Modalità officina: disattiva app</string>
     <string name="service_mode_off">Modalità officina: attiva app</string>

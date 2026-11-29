@@ -124,6 +124,9 @@
     <string name="about_close">Chiudi</string>
     <string name="diag_send">Invia al server</string>
     <string name="diag_send_message">Il registro dell’app viene inviato a questo indirizzo tramite HTTPS. Non viene inviato altro.</string>
+    <string name="diag_usb">Chiavetta USB</string>
+    <string name="diag_usb_ok">Log salvato: %1$s</string>
+    <string name="diag_usb_none">Nessuna chiavetta USB ha accettato il log.</string>
     <string name="diag_send_confirm">Invia</string>
     <string name="diag_send_refused">Indirizzo rifiutato: %1$s</string>
     <string name="diag_send_ok">Registro inviato</string>

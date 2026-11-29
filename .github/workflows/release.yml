@@ -89,9 +89,10 @@ jobs:
           body: |
             ## EVLauncher ${{ github.ref_name }}
 
-            This build has **no auto-updater** and no silent installer. The EVSuite screen
-            checks allowlisted GitHub releases only after the user opens it, shows the
-            changelog, and exports verified APKs for manual installation.
+            This build has **no background updater**. The Catalogue screen checks
+            allowlisted GitHub releases only after the user opens it, shows the changelog,
+            and installs a verified APK once the driver confirms it (exported for a manual
+            install when the platform refuses).
 
             ### Install
             Copy the APK to a USB stick, open the car's Files app and tap it. Then set it

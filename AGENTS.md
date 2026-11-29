@@ -37,13 +37,15 @@ and every `Intent` resolution is a failure path that has to degrade, not throw.
 | Application id | `com.evsuite.launcher` | `com.evsuite.launcher.unstable` |
 | Published by | `v*` tag → `release.yml` | push to `master` → `unstable.yml`, rolling `unstable` tag |
 | `INTERNET` | manual EVSuite checks only | manual EVSuite checks only |
-| Self-updater | absent | absent |
+| Self-updater | none in the background; Catalogue installs on confirmation | same |
 
-Neither channel checks or installs updates automatically. The EVSuite screen checks only
-after an explicit Refresh, shows release notes, and downloads only after confirmation.
-It verifies the fixed package and suite certificate, exports through Android's document
-picker, and deletes every private temporary APK. Installation remains a separate manual
-action in Files. Neither channel uses `sharedUserId` or installer permissions.
+Neither channel checks for updates automatically. The Catalogue screen (formerly "EVSuite")
+checks only after an explicit Refresh, shows release notes, and downloads only after
+confirmation. It verifies the fixed package and suite certificate, then installs that file
+through a `PackageInstaller` session (`SuiteInstaller`, `INSTALL_PACKAGES`, owner choice
+2026-11-29, as MG4Link installs). Without the grant, or when the platform refuses the session,
+it exports through Android's document picker for a manual install in Files, as before. Every
+private temporary APK is deleted. Neither channel uses `sharedUserId`.
 
 ## Permission allowlist is enforced, not documented
 

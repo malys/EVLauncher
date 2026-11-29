@@ -123,6 +123,9 @@
     <string name="about_close">Schließen</string>
     <string name="diag_send">An Server senden</string>
     <string name="diag_send_message">Das App-Protokoll wird per HTTPS an diese Adresse gesendet. Sonst wird nichts gesendet.</string>
+    <string name="diag_usb">USB-Stick</string>
+    <string name="diag_usb_ok">Log gespeichert: %1$s</string>
+    <string name="diag_usb_none">Kein USB-Stick hat das Log angenommen.</string>
     <string name="diag_send_confirm">Senden</string>
     <string name="diag_send_refused">Adresse abgelehnt: %1$s</string>
     <string name="diag_send_ok">Protokoll gesendet</string>

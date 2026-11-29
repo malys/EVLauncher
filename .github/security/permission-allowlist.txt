@@ -61,6 +61,14 @@ android.car.permission.CAR_VENDOR_EXTENSION
 # reported. Not a privileged UID: no sharedUserId.
 android.permission.CHANGE_COMPONENT_ENABLED_STATE
 
+# --- Catalogue install ---
+# Signature-level. Used only by the Catalogue screen after the driver confirmed one update:
+# a PackageInstaller session reads the APK from the private cache, re-verified against the
+# fixed package and the suite (or pinned third-party) certificate immediately before. Never
+# triggered by a background check. Owner choice 2026-11-29, overriding the former
+# "installation is always manual"; without the grant the manual export path is unchanged.
+android.permission.INSTALL_PACKAGES
+
 # --- Deliberately NOT allowed ---
 # CAR_SPEED, CAR_EXTERIOR_ENVIRONMENT, CONTROL_CAR_CLIMATE, CAR_MILEAGE, CAR_ENERGY_PORTS,
 # CAR_TIRES — held by EVChargePilot or by nobody in the suite, and not here. The metrics

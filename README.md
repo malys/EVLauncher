@@ -91,9 +91,9 @@ Android settings. Favorites are stored per-app, so they are reset.
   (`FLAG_SYSTEM`) and provides a **back** button to return home.
 - **App info shortcut**: **long-press** any entry in the app drawer to jump straight to
   its Android app-info screen.
-- **EVSuite manager**: the **EVSuite** button checks stable/offline GitHub releases only
-  on request, shows changelogs, and downloads verified APKs for manual installation
-  (see [Install](#install)).
+- **Catalogue**: the **Catalogue** button checks stable/offline GitHub releases only
+  on request, shows changelogs, and installs a verified APK once confirmed, or exports it
+  for a manual install when the platform refuses (see [Install](#install)).
 - **EVSuite theme**: dark Material 3 on the shared `ev_*` colour and spacing
   tokens, with the suite's 72 dp touch target. Dark is imposed rather than
   following the system: the screen faces the driver at night, and a light
@@ -225,16 +225,17 @@ evsuite.key.password=…
 ### Channels
 Two build flavors, like the sibling apps:
 
-- **stable** — tagged releases with no self-update or installer capability.
+- **stable** — tagged releases with no background self-update.
 - **unstable** — a pre-release published on every push to `master`, also without
-  self-update or installer capability. Application id
+  background self-update. Application id
   `com.evsuite.launcher.unstable`, so it installs beside a stable build (only one
   of the two can be the default home at a time).
 
-Both channels update manually. The suite manager validates HTTPS and the GitHub allowlist
-at every redirect, verifies package identity and the suite certificate, then asks Android
-where to save the APK. It never invokes an installer, and private temporary APKs are always
-deleted. See [SECURITY.md](SECURITY.md).
+Both channels update on request only. The Catalogue validates HTTPS and the GitHub allowlist
+at every redirect, verifies package identity and the suite certificate, then installs that
+file through a `PackageInstaller` session after the driver confirms (owner choice
+2026-11-29). Without `INSTALL_PACKAGES`, or when the platform refuses, it asks Android where
+to save the APK for a manual install. Private temporary APKs are always deleted. See [SECURITY.md](SECURITY.md).
 
 ### Emulator
 

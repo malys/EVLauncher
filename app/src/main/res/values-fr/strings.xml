@@ -111,7 +111,7 @@
     <string name="update_downloading">Téléchargement de unstable %1$s</string>
     <string name="update_already_downloaded">Mise à jour déjà téléchargée — ouvrez-la depuis Téléchargements</string>
     <string name="update_rejected">Mise à jour refusée : signature invalide</string>
-    <string name="suite_title">EVSuite</string>
+    <string name="suite_title">Catalogue</string>
     <string name="suite_repository">Source des versions</string>
     <string name="suite_refresh">Actualiser</string>
     <string name="suite_online_ready">Releases GitHub · vérification de signature active</string>
@@ -155,6 +155,9 @@
     <string name="suite_download_saved">APK enregistré. Pour l’installer : garez le véhicule, ouvrez Fichiers, sélectionnez l’APK, vérifiez la demande Android, puis appuyez sur Installer.</string>
     <string name="suite_save_failed">Impossible d’enregistrer l’APK. Choisissez un autre emplacement et réessayez.</string>
     <string name="suite_no_file_picker">Aucun gestionnaire de fichiers ne permet d’enregistrer l’APK. Installez-en un, puis réessayez.</string>
+    <string name="suite_installing">Installation de %1$s…</string>
+    <string name="suite_install_done">%1$s installé.</string>
+    <string name="suite_auto_install_help">Confirmer installe directement la mise à jour. Si la voiture refuse, l’APK est enregistré pour une installation manuelle.</string>
     <string name="suite_manual_install_help">L’installation est toujours manuelle. Garez le véhicule, ouvrez Fichiers, sélectionnez l’APK téléchargé, vérifiez le nom et les autorisations, puis appuyez sur Installer. Les APK EVSuite temporaires sont supprimés automatiquement.</string>
     <string name="service_mode_on">Mode atelier : désactiver</string>
     <string name="service_mode_off">Mode atelier : réactiver</string>
@@ -164,6 +167,9 @@
     <string name="service_mode_app_disabled">Désactivée (mode atelier)</string>
     <string name="diag_send">Envoyer au serveur</string>
     <string name="diag_send_message">Le journal de l’app part vers cette adresse, en HTTPS. Rien d’autre n’est envoyé.</string>
+    <string name="diag_usb">Clé USB</string>
+    <string name="diag_usb_ok">Log enregistré : %1$s</string>
+    <string name="diag_usb_none">Aucune clé USB n’a accepté le log.</string>
     <string name="diag_send_confirm">Envoyer</string>
     <string name="diag_send_refused">Adresse refusée : %1$s</string>
     <string name="diag_send_ok">Journal envoyé</string>

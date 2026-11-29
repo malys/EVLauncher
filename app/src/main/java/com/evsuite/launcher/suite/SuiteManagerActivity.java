@@ -29,7 +29,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.OutputStream;
 
-/** User-initiated release check and verified APK export. Installation is always manual. */
+/**
+ * User-initiated release check. A confirmed download installs itself where the build holds
+ * INSTALL_PACKAGES ({@link SuiteInstaller}); otherwise the verified APK is exported for a manual
+ * install, as before.
+ */
 public final class SuiteManagerActivity extends AppCompatActivity {
     private static final String TAG = "SuiteManager";
     /** The document picker covers this activity: the system may recreate us before the result. */
@@ -104,7 +108,8 @@ public final class SuiteManagerActivity extends AppCompatActivity {
                 ? getString(R.string.suite_no_release_notes) : app.changelog;
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.suite_release_notes, app.localVersion))
-                .setMessage(notes + "\n\n" + getString(R.string.suite_manual_install_help))
+                .setMessage(notes + "\n\n" + getString(SuiteInstaller.available(this)
+                        ? R.string.suite_auto_install_help : R.string.suite_manual_install_help))
                 .setNegativeButton(R.string.suite_cancel, null)
                 .setPositiveButton(R.string.suite_confirm_download, (dialog, which) -> download(app))
                 .show();
@@ -116,6 +121,21 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         executor.execute(() -> {
             SuiteDownload result = SuiteRepository.download(this, app);
             File apk = result.file;
+            if (apk != null && SuiteInstaller.available(this)) {
+                runOnUiThread(() -> repositoryStatus.setText(getString(R.string.suite_installing, app.name)));
+                String failure = SuiteInstaller.install(this, apk, app);
+                if (failure == null) {
+                    apk.delete();
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        repositoryStatus.setText(getString(R.string.suite_install_done, app.name));
+                        refresh();
+                    });
+                    return;
+                }
+                // Refused by the platform: the manual export below still gets the update in.
+                Log.w(TAG, "Direct install refused, exporting instead: " + failure);
+            }
             // Head units often ship no document picker, so write straight into the public
             // Downloads folder and keep the picker as the fallback.
             boolean exported = apk != null && saveToDownloads(apk, fileName);

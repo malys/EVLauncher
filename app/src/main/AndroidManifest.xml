@@ -48,6 +48,12 @@
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- Catalogue only: installs an update the driver confirmed, from the private cache after the
+         signer check (owner choice 2026-11-29). Signature-level: a build not signed with the suite
+         key does not hold it and falls back to the manual export. See SuiteInstaller.java. -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES"
+        tools:ignore="ProtectedPermissions" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
