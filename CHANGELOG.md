@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.10.1] - 2026-12-05
+
 ### Changed
 
 - **Home side cards in one look.** All apps, Files and Settings each show a 2dp line glyph in
