@@ -6,6 +6,18 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-05
+
+### Added
+
+- **Uniform app icons.** Car apps (MG4Link, 360 camera, radio, phone, music, video, climate,
+  vehicle and system settings, files, web, maps) get a suite-style icon; any other app keeps its
+  own icon, inset on the same charcoal tile. Home tiles, fixed shortcuts and the app drawer.
+- **Metrics page redesign.** Icon and label header, number with a smaller unit, and a display
+  style per metric (number, arc gauge, live chart) chosen from the long-press menu.
+- **Nine new metrics:** CPU temperature, network traffic, Wi-Fi signal, media volume, screen
+  brightness, energy used and recovered since the last charge, recovered share, windows.
+
 ## [2.9.1] - 2026-11-29
 
 ### Fixed
