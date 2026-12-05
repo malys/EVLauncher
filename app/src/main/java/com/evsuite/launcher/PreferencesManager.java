@@ -19,6 +19,7 @@ public class PreferencesManager {
     private static final String PREFS_NAME = "ev_system_launcher";
     private static final String KEY_FAVORITES = "favorites";
     private static final String KEY_METRICS = "metrics";
+    private static final String KEY_STYLE_PREFIX = "metric_style_";
 
     /** Legacy fixed-slot keys, read once and migrated to {@link #KEY_FAVORITES}. */
     private static final String KEY_LEGACY_PREFIX = "favorite_";
@@ -104,6 +105,20 @@ public class PreferencesManager {
 
     public void moveMetric(int from, int to) {
         moveAt(KEY_METRICS, getMetrics(), from, to);
+    }
+
+    /**
+     * How a metric's card is drawn ({@link Metric.Style}). Kept per metric, not per card, so
+     * replacing a card and putting it back keeps the driver's choice. A stored style the metric
+     * no longer offers falls back to its default.
+     */
+    public int getMetricStyle(Metric metric) {
+        int style = prefs.getInt(KEY_STYLE_PREFIX + metric.name(), metric.defaultStyle);
+        return metric.offers(style) ? style : metric.defaultStyle;
+    }
+
+    public void setMetricStyle(Metric metric, int style) {
+        prefs.edit().putInt(KEY_STYLE_PREFIX + metric.name(), style).apply();
     }
 
     private void moveAt(String key, List<String> values, int from, int to) {

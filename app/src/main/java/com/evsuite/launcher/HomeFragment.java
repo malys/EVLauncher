@@ -363,12 +363,17 @@ public class HomeFragment extends Fragment {
         }
     }
 
+    /** The app's icon in the suite's shape (AppIcons), or null when it is not installed. */
+    private Drawable highResIcon(String pkg) {
+        return AppIcons.of(requireContext(), pkg, originalIcon(pkg));
+    }
+
     /**
      * Loads the launcher icon at a high density bucket so it stays sharp when scaled up to
      * the large card size, instead of upscaling the device-density icon. Falls back to the
      * package manager's default icon, or null if the package isn't installed.
      */
-    private Drawable highResIcon(String pkg) {
+    private Drawable originalIcon(String pkg) {
         LauncherApps launcherApps = (LauncherApps)
                 requireContext().getSystemService(android.content.Context.LAUNCHER_APPS_SERVICE);
         if (launcherApps != null) {

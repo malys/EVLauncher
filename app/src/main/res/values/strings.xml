@@ -176,4 +176,27 @@
     <string name="diag_send_ok">Log sent</string>
     <string name="diag_send_failed">Could not send: %1$s</string>
     <string name="diag_send_hint" translatable="false">https://…/evsuite</string>
+    <string name="metric_cpu_temp">CPU temperature</string>
+    <string name="metric_wifi_signal">Wi-Fi signal</string>
+    <string name="metric_throughput">Network traffic</string>
+    <string name="metric_media_volume">Media volume</string>
+    <string name="metric_brightness">Brightness</string>
+    <string name="metric_energy_used">Energy used</string>
+    <string name="metric_energy_regen">Energy recovered</string>
+    <string name="metric_regen_share">Regen share</string>
+    <string name="metric_windows">Windows</string>
+    <string name="metric_windows_closed">Closed</string>
+    <string name="metric_style">Display style</string>
+    <string name="metric_style_number">Number</string>
+    <string name="metric_style_gauge">Gauge</string>
+    <string name="metric_style_chart">Live chart</string>
+    <string name="metric_cap_cpu_temp">hottest sensor</string>
+    <string name="metric_cap_throughput">in + out</string>
+    <string name="metric_cap_wifi_signal">link quality</string>
+    <string name="metric_cap_wifi_off">not on Wi-Fi</string>
+    <string name="metric_cap_brightness">screen</string>
+    <string name="metric_cap_media_volume">music and radio</string>
+    <string name="metric_cap_since_charge">since the last charge</string>
+    <string name="metric_cap_regen_share">of energy used, since the charge</string>
+    <string name="metric_cap_windows">widest open</string>
 </resources>

@@ -174,3 +174,29 @@ reconnection watchdog, so nothing here tears a bound service down underneath it.
   permanent dash — the same reason the speed card itself is now gone.
 - A stored key this build does not know (a downgrade, or a metric later dropped) is skipped
   rather than shown as an empty card.
+
+## Card styles and added metrics (2026-12-05)
+
+The page now reads as a dashboard rather than a list of numbers, at no cost the launcher
+can feel at start-up.
+
+- **Each card** has an icon and its label as a header, the value with its unit stepped back
+  (`MetricText`), and the caption.
+- **Three styles per card**: number, arc gauge, live chart, chosen from the long-press menu
+  ("Display style") and kept per metric in `PreferencesManager`. A metric offers only the
+  styles its reading can feed (`Metric.styles`); a gauge colours its arc warn/error near the
+  metric's bad end (`Metric.alarm`), and the text always says the value, so colour never
+  carries meaning alone.
+- **Drawing** is one `MetricVizView` on a plain `Canvas`: no chart library, no allocation per
+  tick.
+- **History** is in memory only (`MetricHistory`, 120 samples per metric), taken on the
+  page's own 3 s refresh. Nothing is sampled while the page is off screen and nothing is
+  written to disk, so a chart shows the minutes the driver has been looking.
+- **Added metrics.** Head unit, permission-free: CPU temperature (hottest
+  `/sys/class/thermal` zone), network traffic (`TrafficStats` delta), Wi-Fi signal, media
+  volume, screen brightness. Vehicle, from vendor services already bound for the charge
+  card (no car permission): energy used and recovered since the last charge
+  (`SaicCharging`), the recovered share, and the widest-open window (`SaicVehicleControl`).
+- **To confirm on the car**: CPU temperature (the AAOS emulator refuses the thermal zones,
+  as it refuses `/proc/stat`), and the window and energy cards, whose reads EVChargePilot
+  and EVTasker use but this launcher had not.

@@ -174,4 +174,27 @@
     <string name="diag_send_refused">Adresse refusée : %1$s</string>
     <string name="diag_send_ok">Journal envoyé</string>
     <string name="diag_send_failed">Envoi impossible : %1$s</string>
+    <string name="metric_cpu_temp">Température CPU</string>
+    <string name="metric_wifi_signal">Signal Wi-Fi</string>
+    <string name="metric_throughput">Débit réseau</string>
+    <string name="metric_media_volume">Volume média</string>
+    <string name="metric_brightness">Luminosité</string>
+    <string name="metric_energy_used">Énergie consommée</string>
+    <string name="metric_energy_regen">Énergie récupérée</string>
+    <string name="metric_regen_share">Part récupérée</string>
+    <string name="metric_windows">Vitres</string>
+    <string name="metric_windows_closed">Fermées</string>
+    <string name="metric_style">Style d\'affichage</string>
+    <string name="metric_style_number">Nombre</string>
+    <string name="metric_style_gauge">Jauge</string>
+    <string name="metric_style_chart">Graphique en direct</string>
+    <string name="metric_cap_cpu_temp">capteur le plus chaud</string>
+    <string name="metric_cap_throughput">entrant + sortant</string>
+    <string name="metric_cap_wifi_signal">qualité du lien</string>
+    <string name="metric_cap_wifi_off">pas en Wi-Fi</string>
+    <string name="metric_cap_brightness">écran</string>
+    <string name="metric_cap_media_volume">musique et radio</string>
+    <string name="metric_cap_since_charge">depuis la dernière charge</string>
+    <string name="metric_cap_regen_share">de l\'énergie consommée, depuis la charge</string>
+    <string name="metric_cap_windows">la plus ouverte</string>
 </resources>

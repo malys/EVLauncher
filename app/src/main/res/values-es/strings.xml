@@ -131,4 +131,27 @@
     <string name="diag_send_ok">Registro enviado</string>
     <string name="diag_send_failed">No se pudo enviar: %1$s</string>
     <string name="suite_third_party_warning">Terceros (Skittle6938) · firmada con la clave de prueba pública de Android: la firma no demuestra quién la creó</string>
+    <string name="metric_cpu_temp">Temperatura CPU</string>
+    <string name="metric_wifi_signal">Señal Wi-Fi</string>
+    <string name="metric_throughput">Tráfico de red</string>
+    <string name="metric_media_volume">Volumen multimedia</string>
+    <string name="metric_brightness">Brillo</string>
+    <string name="metric_energy_used">Energía consumida</string>
+    <string name="metric_energy_regen">Energía recuperada</string>
+    <string name="metric_regen_share">Parte recuperada</string>
+    <string name="metric_windows">Ventanillas</string>
+    <string name="metric_windows_closed">Cerradas</string>
+    <string name="metric_style">Estilo de visualización</string>
+    <string name="metric_style_number">Número</string>
+    <string name="metric_style_gauge">Indicador</string>
+    <string name="metric_style_chart">Gráfico en directo</string>
+    <string name="metric_cap_cpu_temp">sensor más caliente</string>
+    <string name="metric_cap_throughput">entrada + salida</string>
+    <string name="metric_cap_wifi_signal">calidad del enlace</string>
+    <string name="metric_cap_wifi_off">sin Wi-Fi</string>
+    <string name="metric_cap_brightness">pantalla</string>
+    <string name="metric_cap_media_volume">música y radio</string>
+    <string name="metric_cap_since_charge">desde la última carga</string>
+    <string name="metric_cap_regen_share">de la energía consumida, desde la carga</string>
+    <string name="metric_cap_windows">la más abierta</string>
 </resources>

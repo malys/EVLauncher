@@ -25,10 +25,13 @@ import android.os.SystemClock;
 import android.os.storage.StorageManager;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.GridLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -118,6 +121,7 @@ public class MetricsFragment extends Fragment {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private PreferencesManager preferencesManager;
+    private int secondaryText;
     private GridLayout grid;
 
     /** The chosen metrics, parallel to the cards in {@link #grid}. */
@@ -136,6 +140,21 @@ public class MetricsFragment extends Fragment {
      * Cleared when the page goes away, like the home page's.
      */
     private int movingFrom = -1;
+    /** Row count of the current grid: the value size follows the card size. */
+    private int rows = 1;
+    /**
+     * Set by the reader of the card being rendered, next to the text it returns: the share of
+     * the scale the gauge fills (0..1) and the number the chart plots. NaN when the reading
+     * has none. Main thread only, like the ticker.
+     */
+    private float readingFraction = Float.NaN;
+    private float readingSample = Float.NaN;
+    /** Previous byte counters and time for the throughput card, as for the CPU ticks. */
+    private long netBytes = -1;
+    private long netReadMs;
+    /** Thermal zone temperature files, listed once: the set does not change while running. */
+    @Nullable
+    private java.io.File[] thermalZones;
 
     @Nullable
     private EnergyTelemetryReader reader;
@@ -192,6 +211,7 @@ public class MetricsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         preferencesManager = new PreferencesManager(requireContext());
+        secondaryText = ContextCompat.getColor(requireContext(), R.color.ev_text_secondary);
         grid = view.findViewById(R.id.metrics_grid);
         weatherExecutor = Executors.newSingleThreadExecutor();
     }
@@ -261,7 +281,7 @@ public class MetricsFragment extends Fragment {
         }
         boolean hasRoom = shown.size() < PreferencesManager.MAX_METRICS;
         int tiles = shown.size() + (hasRoom ? 1 : 0);
-        int rows = tiles <= MAX_TILES_ONE_ROW ? 1 : (tiles <= MAX_TILES_TWO_ROWS ? 2 : 3);
+        rows = tiles <= MAX_TILES_ONE_ROW ? 1 : (tiles <= MAX_TILES_TWO_ROWS ? 2 : 3);
         int columns = (int) Math.ceil(tiles / (double) rows);
 
         grid.removeAllViews();
@@ -291,8 +311,10 @@ public class MetricsFragment extends Fragment {
         TextView label = card.findViewById(R.id.metric_label);
         TextView value = card.findViewById(R.id.metric_value);
         TextView caption = card.findViewById(R.id.metric_caption);
+        ImageView icon = card.findViewById(R.id.metric_icon);
 
         if (metric == null) {
+            icon.setVisibility(View.GONE);
             label.setText(R.string.metric_add);
             value.setText(R.string.metric_add_sign);
             caption.setText("");
@@ -308,6 +330,7 @@ public class MetricsFragment extends Fragment {
         }
 
         label.setText(metric.labelRes);
+        icon.setImageResource(metric.iconRes);
         if (movingFrom >= 0) {
             if (index == movingFrom) {
                 card.setBackgroundResource(R.drawable.card_moving);
@@ -335,6 +358,11 @@ public class MetricsFragment extends Fragment {
         List<Runnable> actions = new ArrayList<>();
         items.add(getString(R.string.metric_replace));
         actions.add(() -> showPicker(index));
+        Metric metric = shown.get(index);
+        if (metric.styles != 0) {
+            items.add(getString(R.string.metric_style));
+            actions.add(() -> showStyleMenu(metric));
+        }
         if (shown.size() > 1) {
             items.add(getString(R.string.tile_move));
             actions.add(() -> startMove(index));
@@ -348,6 +376,35 @@ public class MetricsFragment extends Fragment {
                 .setTitle(R.string.metric_menu_title)
                 .setItems(items.toArray(new CharSequence[0]),
                         (dialog, which) -> actions.get(which).run())
+                .show();
+    }
+
+    /** Number, gauge or chart, among the styles this metric's reading can feed. */
+    private void showStyleMenu(Metric metric) {
+        int[] all = {Metric.Style.NUMBER, Metric.Style.GAUGE, Metric.Style.CHART};
+        int[] names = {R.string.metric_style_number, R.string.metric_style_gauge,
+                R.string.metric_style_chart};
+        List<CharSequence> items = new ArrayList<>();
+        List<Integer> styles = new ArrayList<>();
+        int checked = 0;
+        int current = preferencesManager.getMetricStyle(metric);
+        for (int i = 0; i < all.length; i++) {
+            if (metric.offers(all[i])) {
+                if (all[i] == current) {
+                    checked = styles.size();
+                }
+                items.add(getString(names[i]));
+                styles.add(all[i]);
+            }
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.metric_style)
+                .setSingleChoiceItems(items.toArray(new CharSequence[0]), checked,
+                        (dialog, which) -> {
+                            preferencesManager.setMetricStyle(metric, styles.get(which));
+                            dialog.dismiss();
+                            refresh();
+                        })
                 .show();
     }
 
@@ -440,15 +497,57 @@ public class MetricsFragment extends Fragment {
         TextView value = card.findViewById(R.id.metric_value);
         TextView caption = card.findViewById(R.id.metric_caption);
 
+        MetricVizView viz = card.findViewById(R.id.metric_viz);
+
+        readingFraction = Float.NaN;
+        readingSample = Float.NaN;
         String[] rendered = read(metric, ctx);
-        value.setText(rendered[0]);
+        // Sampled whatever the style, so switching a card to a chart shows a curve at once.
+        if (!Float.isNaN(readingSample)) {
+            MetricHistory.of(metric).add(readingSample, SystemClock.elapsedRealtime());
+        }
+        int style = preferencesManager.getMetricStyle(metric);
+        if (style == Metric.Style.GAUGE) {
+            viz.showGauge(readingFraction, metric.alarm);
+        } else if (style == Metric.Style.CHART) {
+            viz.showChart(MetricHistory.of(metric));
+        } else {
+            viz.clear();
+        }
+        // Over a chart the value moves to the top, clear of the curve.
+        FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) value.getLayoutParams();
+        int gravity = style == Metric.Style.CHART ? Gravity.TOP : Gravity.CENTER;
+        if (params.gravity != gravity) {
+            params.gravity = gravity;
+            value.setLayoutParams(params);
+        }
+
+        value.setText(MetricText.withSmallUnit(rendered[0], secondaryText));
         caption.setText(rendered[1]);
         // "Plugged in, not charging" is a sentence, not a number: at the display size it would
-        // wrap to three lines on a quarter of the panel.
-        value.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(
-                rendered[0].length() > LONG_VALUE_CHARS
-                        ? R.dimen.text_title
-                        : R.dimen.sys_value_size));
+        // wrap to three lines on a quarter of the panel. Inside a gauge the value has the
+        // arc's inner circle only.
+        int size;
+        if (rendered[0].length() > LONG_VALUE_CHARS) {
+            size = R.dimen.text_title;
+        } else if (rows == 1 && style != Metric.Style.GAUGE) {
+            size = R.dimen.metric_value_large;
+        } else {
+            size = R.dimen.sys_value_size;
+        }
+        float px = getResources().getDimension(size);
+        int room = style == Metric.Style.GAUGE ? viz.gaugeInnerWidth() : 0;
+        if (room > 0) {
+            // Shrink until the value clears the arc; a 12 sp floor keeps it a number.
+            float floor = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12,
+                    getResources().getDisplayMetrics());
+            value.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
+            while (px > floor && value.getPaint().measureText(rendered[0]) > room) {
+                px -= 2f;
+                value.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
+            }
+        }
+        value.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
     }
 
     /** The value and caption of one card. A read that throws costs the card, not the page. */
@@ -477,6 +576,17 @@ public class MetricsFragment extends Fragment {
                 return new String[]{chipset(), cpuDescription()};
             case CPU_LOAD:
                 return card(cpuLoad(), R.string.metric_cap_cpu_load, absent);
+            case CPU_TEMP:
+                return card(cpuTemperature(), R.string.metric_cap_cpu_temp, absent);
+            case THROUGHPUT:
+                return card(throughput(), R.string.metric_cap_throughput, absent);
+            case WIFI_SIGNAL:
+                return card(wifiSignal(ctx), R.string.metric_cap_wifi_signal,
+                        getString(R.string.metric_cap_wifi_off));
+            case MEDIA_VOLUME:
+                return mediaVolume(ctx, absent);
+            case BRIGHTNESS:
+                return card(brightness(ctx), R.string.metric_cap_brightness, absent);
             case IP_ADDRESS:
                 return card(ipAddress(), R.string.metric_cap_ip_address, absent);
             case DATA_TODAY:
@@ -582,7 +692,10 @@ public class MetricsFragment extends Fragment {
             return null;
         }
         long busy = Math.max(0, totalDelta - idleDelta);
-        return Math.round(busy * 100d / totalDelta) + " %";
+        long percent = Math.round(busy * 100d / totalDelta);
+        readingFraction = percent / 100f;
+        readingSample = percent;
+        return percent + " %";
     }
 
     /** The first non-loopback IPv4 address of an interface that is up, or null. */
@@ -675,6 +788,10 @@ public class MetricsFragment extends Fragment {
         }
         ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
         am.getMemoryInfo(mi);
+        if (mi.totalMem > 0) {
+            readingFraction = (mi.totalMem - mi.availMem) / (float) mi.totalMem;
+            readingSample = readingFraction * 100f;
+        }
         return formatGb(mi.totalMem - mi.availMem) + " / " + formatGb(mi.totalMem) + " GB";
     }
 
@@ -683,12 +800,123 @@ public class MetricsFragment extends Fragment {
             // Matches the figures the user sees in system Settings (whole primary volume).
             StorageStatsManager stats = (StorageStatsManager)
                     requireContext().getSystemService(Context.STORAGE_STATS_SERVICE);
-            return formatGb(stats.getFreeBytes(StorageManager.UUID_DEFAULT)) + " / "
-                    + formatGb(stats.getTotalBytes(StorageManager.UUID_DEFAULT)) + " GB";
+            long free = stats.getFreeBytes(StorageManager.UUID_DEFAULT);
+            long total = stats.getTotalBytes(StorageManager.UUID_DEFAULT);
+            usedShare(free, total);
+            return formatGb(free) + " / " + formatGb(total) + " GB";
         } catch (Exception e) {
             // Fall back to the data partition figures if storage stats are unavailable.
             StatFs fs = new StatFs(Environment.getDataDirectory().getPath());
+            usedShare(fs.getAvailableBytes(), fs.getTotalBytes());
             return formatGb(fs.getAvailableBytes()) + " / " + formatGb(fs.getTotalBytes()) + " GB";
+        }
+    }
+
+    /** The gauge of a "free / total" card fills with what is used, not with what is free. */
+    private void usedShare(long free, long total) {
+        if (total > 0) {
+            readingFraction = (total - free) / (float) total;
+        }
+    }
+
+    /** Hottest thermal zone, in °C: the one that throttles the head unit first. */
+    @Nullable
+    private String cpuTemperature() {
+        if (thermalZones == null) {
+            java.io.File[] zones = new java.io.File("/sys/class/thermal").listFiles(
+                    (dir, name) -> name.startsWith("thermal_zone"));
+            thermalZones = zones == null ? new java.io.File[0] : zones;
+        }
+        float hottest = Float.NaN;
+        for (java.io.File zone : thermalZones) {
+            String line = readFirstLine(new java.io.File(zone, "temp").getPath());
+            if (line == null) {
+                continue;
+            }
+            try {
+                float raw = Float.parseFloat(line.trim());
+                // Millidegrees on most kernels, plain degrees on some vendor zones.
+                float celsius = raw > 1000f ? raw / 1000f : raw;
+                if (celsius > 0f && celsius < 150f && !(celsius <= hottest)) {
+                    hottest = celsius;
+                }
+            } catch (NumberFormatException ignored) {
+                // A zone that does not print a number is not a thermometer.
+            }
+        }
+        if (Float.isNaN(hottest)) {
+            return null;
+        }
+        readingFraction = hottest / 100f;
+        readingSample = hottest;
+        return String.format(Locale.getDefault(), "%.0f °C", hottest);
+    }
+
+    /**
+     * Bytes in and out across every interface since the last tick, per second. A ratio of two
+     * ticks like the CPU load: the first read primes the counters and shows the dash.
+     */
+    @Nullable
+    private String throughput() {
+        long rx = android.net.TrafficStats.getTotalRxBytes();
+        long tx = android.net.TrafficStats.getTotalTxBytes();
+        if (rx < 0 || tx < 0) {
+            return null;
+        }
+        long now = SystemClock.elapsedRealtime();
+        long bytes = rx + tx;
+        long previous = netBytes;
+        long elapsed = now - netReadMs;
+        netBytes = bytes;
+        netReadMs = now;
+        if (previous < 0 || elapsed <= 0 || bytes < previous) {
+            return null;
+        }
+        float kbPerSecond = (bytes - previous) * 1000f / elapsed / 1024f;
+        readingSample = kbPerSecond;
+        return kbPerSecond < 1024f
+                ? String.format(Locale.getDefault(), "%.0f kB/s", kbPerSecond)
+                : String.format(Locale.getDefault(), "%.1f MB/s", kbPerSecond / 1024f);
+    }
+
+    /** Signal of the Wi-Fi link in use, as a 0..100 level; null when not on Wi-Fi. */
+    @Nullable
+    private String wifiSignal(Context ctx) {
+        WifiManager wm = (WifiManager)
+                ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        WifiInfo info = wm == null ? null : wm.getConnectionInfo();
+        if (info == null || info.getNetworkId() == -1) {
+            return null;
+        }
+        int level = WifiManager.calculateSignalLevel(info.getRssi(), 101);
+        readingFraction = level / 100f;
+        readingSample = info.getRssi();
+        return level + " %";
+    }
+
+    private String[] mediaVolume(Context ctx, String absent) {
+        android.media.AudioManager am =
+                (android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (am == null) {
+            return new String[]{getString(R.string.veh_unknown), absent};
+        }
+        int max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
+        int level = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC);
+        if (max > 0) {
+            readingFraction = level / (float) max;
+        }
+        return new String[]{level + " / " + max, getString(R.string.metric_cap_media_volume)};
+    }
+
+    @Nullable
+    private String brightness(Context ctx) {
+        try {
+            int raw = android.provider.Settings.System.getInt(ctx.getContentResolver(),
+                    android.provider.Settings.System.SCREEN_BRIGHTNESS);
+            readingFraction = raw / 255f;
+            return Math.round(raw * 100f / 255f) + " %";
+        } catch (android.provider.Settings.SettingNotFoundException e) {
+            return null;
         }
     }
 
@@ -892,12 +1120,30 @@ public class MetricsFragment extends Fragment {
 
         switch (metric) {
             case SOC:
+                if (s.getSocPercent() != null) {
+                    readingFraction = s.getSocPercent() / 100f;
+                    readingSample = s.getSocPercent();
+                }
                 return card(number(s.getSocPercent(), "%.0f %%"), R.string.veh_soc_caption, absent);
             case RANGE:
+                sample(s.getRangeKm());
                 return card(number(s.getRangeKm(), "%.0f km"), R.string.veh_range_caption, absent);
+            case ENERGY_USED:
+                sample(s.getVehicleConsumedKwh());
+                return card(number(s.getVehicleConsumedKwh(), "%.1f kWh"),
+                        R.string.metric_cap_since_charge, absent);
+            case ENERGY_REGEN:
+                sample(s.getVehicleRegeneratedKwh());
+                return card(number(s.getVehicleRegeneratedKwh(), "%.1f kWh"),
+                        R.string.metric_cap_since_charge, absent);
+            case REGEN_SHARE:
+                return card(regenShare(s), R.string.metric_cap_regen_share, absent);
+            case WINDOWS:
+                return card(windows(s.getWidestWindowPercent()), R.string.metric_cap_windows, absent);
             case CHARGING:
                 return charging(s, absent);
             case OUTSIDE_TEMP:
+                sample(s.getOutsideTempCelsius());
                 return card(number(s.getOutsideTempCelsius(), "%.0f °C"),
                         R.string.metric_cap_temp, absent);
             case PARKED:
@@ -965,6 +1211,35 @@ public class MetricsFragment extends Fragment {
         }
     }
 
+    private void sample(@Nullable Float value) {
+        if (value != null) {
+            readingSample = value;
+        }
+    }
+
+    /** Regenerated over consumed since the last charge: how much of the energy came back. */
+    @Nullable
+    private String regenShare(EnergySnapshot s) {
+        Float used = s.getVehicleConsumedKwh();
+        Float regen = s.getVehicleRegeneratedKwh();
+        if (used == null || regen == null || used <= 0f) {
+            return null;
+        }
+        float share = Math.min(1f, regen / used);
+        readingFraction = share;
+        return Math.round(share * 100f) + " %";
+    }
+
+    /** "Closed", or how far the widest window is open. */
+    @Nullable
+    private String windows(@Nullable Integer widest) {
+        if (widest == null) {
+            return null;
+        }
+        readingFraction = widest / 100f;
+        return widest == 0 ? getString(R.string.metric_windows_closed) : widest + " %";
+    }
+
     /** Fan level, with the car's own maximum when it publishes one ("3 / 7"). */
     @Nullable
     private String fanLevel(EnergySnapshot s) {
@@ -973,6 +1248,9 @@ public class MetricsFragment extends Fragment {
             return null;
         }
         Integer max = s.getClimate().getFanLevelMax();
+        if (max != null && max > 0) {
+            readingFraction = level / (float) max;
+        }
         return max == null ? String.valueOf(level) : level + " / " + max;
     }
 

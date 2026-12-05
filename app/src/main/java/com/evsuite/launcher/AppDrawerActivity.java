@@ -172,7 +172,7 @@ public class AppDrawerActivity extends AppCompatActivity {
             }
             // MODE_PICK keeps every app so any can be assigned as a favorite.
             String label = ri.loadLabel(pm).toString();
-            apps.add(new AppInfo(label, pkg, ri.loadIcon(pm), system));
+            apps.add(new AppInfo(label, pkg, AppIcons.of(this, pkg, ri.loadIcon(pm)), system));
         }
         Collections.sort(apps, (a, b) -> a.label.compareToIgnoreCase(b.label));
         return apps;

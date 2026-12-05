@@ -43,6 +43,11 @@
 
     <dimen name="info_card_body_size">22sp</dimen>
     <dimen name="sys_value_size">@dimen/text_display</dimen>
+    <!-- Metric card: header icon and label, and the value on a one-row page, where a card
+         is a quarter of the panel and the number should read from the driver's seat. -->
+    <dimen name="metric_icon_size">28dp</dimen>
+    <dimen name="metric_label_size">22sp</dimen>
+    <dimen name="metric_value_large">52sp</dimen>
 
     <dimen name="page_indicator_active_width">32dp</dimen>
     <dimen name="page_indicator_inactive_width">16dp</dimen>

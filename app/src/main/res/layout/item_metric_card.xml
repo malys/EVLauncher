@@ -1,54 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One metric tile, added to the metrics grid at runtime. Same three-part shape the fixed
-     system and vehicle cards had before the merge: label on top, the value in the middle, and
-     the caption that says what the value is — or which kind of silence the dash means. -->
+<!-- One metric tile, added to the metrics grid at runtime. Header (icon + label), then the
+     visual area — the value alone, the value inside an arc gauge, or the value over a live
+     chart (MetricVizView) — and the caption that says what the value is, or which kind of
+     silence the dash means. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/smallcard_selector"
     android:clickable="true"
     android:focusable="true"
-    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="@dimen/info_card_padding">
+    android:padding="@dimen/spacing_md">
 
-    <TextView
-        android:id="@+id/metric_label"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:maxLines="1"
-        android:textColor="@color/ev_text_primary"
-        android:textSize="@dimen/small_card_label_size"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <Space
+        <ImageView
+            android:id="@+id/metric_icon"
+            android:layout_width="@dimen/metric_icon_size"
+            android:layout_height="@dimen/metric_icon_size"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:importantForAccessibility="no"
+            app:tint="@color/ev_accent" />
+
+        <TextView
+            android:id="@+id/metric_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/ev_text_secondary"
+            android:textSize="@dimen/metric_label_size"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/metric_value"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/veh_unknown"
-        android:textColor="@color/ev_text_primary"
-        android:textSize="@dimen/sys_value_size"
-        android:textStyle="bold" />
+        <com.evsuite.launcher.MetricVizView
+            android:id="@+id/metric_viz"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/metric_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="@string/veh_unknown"
+            android:textColor="@color/ev_text_primary"
+            android:textSize="@dimen/sys_value_size"
+            android:textStyle="bold" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/metric_caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:ellipsize="end"
         android:gravity="center"
-        android:lineSpacingExtra="4dp"
+        android:maxLines="2"
         android:textColor="@color/ev_text_secondary"
         android:textSize="@dimen/info_card_body_size" />
-
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
 </LinearLayout>
