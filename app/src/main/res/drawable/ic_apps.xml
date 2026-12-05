@@ -1,10 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Side card glyph. 2dp stroke on a 24dp grid, like the metric icons; tinted by the card. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="96dp"
-    android:height="96dp"
+    android:width="24dp"
+    android:height="24dp"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="@color/ev_accent">
+    android:viewportHeight="24">
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M4,8h4V4H4v4zm6,12h4v-4h-4v4zm-6,0h4v-4H4v4zm0,-6h4v-4H4v4zm6,0h4v-4h-4v4zm6,-10v4h4V4h-4zm-6,4h4V4h-4v4zm6,6h4v-4h-4v4zm0,6h4v-4h-4v4z" />
+        android:fillColor="#00000000"
+        android:pathData="M6,4 H8 A2,2 0 0 1 10,6 V8 A2,2 0 0 1 8,10 H6 A2,2 0 0 1 4,8 V6 A2,2 0 0 1 6,4 Z M16,4 H18 A2,2 0 0 1 20,6 V8 A2,2 0 0 1 18,10 H16 A2,2 0 0 1 14,8 V6 A2,2 0 0 1 16,4 Z M6,14 H8 A2,2 0 0 1 10,16 V18 A2,2 0 0 1 8,20 H6 A2,2 0 0 1 4,18 V16 A2,2 0 0 1 6,14 Z M16,14 H18 A2,2 0 0 1 20,16 V18 A2,2 0 0 1 18,20 H16 A2,2 0 0 1 14,18 V16 A2,2 0 0 1 16,14 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
 </vector>

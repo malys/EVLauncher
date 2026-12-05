@@ -85,8 +85,6 @@ public class HomeFragment extends Fragment {
     private PreferencesManager preferencesManager;
 
     private GridLayout favoritesGrid;
-    private ImageView settingsIcon;
-    private ImageView filesIcon;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -127,10 +125,8 @@ public class HomeFragment extends Fragment {
                 v -> openDrawer(AppDrawerActivity.MODE_ALL, -1));
 
         // Two fixed shortcuts to the Android 9 default Settings and Files apps.
-        settingsIcon = view.findViewById(R.id.icon_settings);
-        filesIcon = view.findViewById(R.id.icon_files);
-        settingsIcon.setOnClickListener(v -> launch(PKG_SETTINGS));
-        filesIcon.setOnClickListener(v -> launch(PKG_FILES));
+        view.findViewById(R.id.icon_settings).setOnClickListener(v -> launch(PKG_SETTINGS));
+        view.findViewById(R.id.icon_files).setOnClickListener(v -> launch(PKG_FILES));
     }
 
     @Override
@@ -139,9 +135,6 @@ public class HomeFragment extends Fragment {
         // A favorite may have been added or reassigned in the picker, so the whole grid is
         // rebuilt every time rather than patched.
         buildFavorites();
-        // Re-resolve the fixed shortcut icons too, in case a target app was installed/updated.
-        bindFixedApp(settingsIcon, PKG_SETTINGS);
-        bindFixedApp(filesIcon, PKG_FILES);
     }
 
     @Override
@@ -354,15 +347,6 @@ public class HomeFragment extends Fragment {
     }
 
     /** Shows the app's launcher icon, or a placeholder if it isn't installed on this build. */
-    private void bindFixedApp(ImageView view, String pkg) {
-        Drawable icon = highResIcon(pkg);
-        if (icon != null) {
-            view.setImageDrawable(icon);
-        } else {
-            view.setImageResource(R.drawable.ic_add);
-        }
-    }
-
     /** The app's icon in the suite's shape (AppIcons), or null when it is not installed. */
     private Drawable highResIcon(String pkg) {
         return AppIcons.of(requireContext(), pkg, originalIcon(pkg));

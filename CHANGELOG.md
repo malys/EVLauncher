@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Home side cards in one look.** All apps, Files and Settings each show a 2dp line glyph in
+  the accent colour with its label, at 40dp instead of 64dp; Files and Settings no longer wear
+  the Android app icons.
+
 ## [2.10.0] - 2026-12-05
 
 ### Added
