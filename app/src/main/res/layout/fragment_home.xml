@@ -7,6 +7,7 @@
      column has a fixed width so every other dp goes to the favorites; each of its cards and
      each tile carries a home_half_gap margin, so two neighbours are spacing_sm apart. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
@@ -47,7 +48,7 @@
                 android:layout_height="@dimen/home_side_icon_size"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_apps"
-                android:tint="@color/ev_accent" />
+                app:tint="@color/ev_accent" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -79,7 +80,7 @@
                 android:layout_height="@dimen/home_side_icon_size"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_files"
-                android:tint="@color/ev_accent" />
+                app:tint="@color/ev_accent" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -111,7 +112,7 @@
                 android:layout_height="@dimen/home_side_icon_size"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_settings"
-                android:tint="@color/ev_accent" />
+                app:tint="@color/ev_accent" />
 
             <TextView
                 android:layout_width="match_parent"
