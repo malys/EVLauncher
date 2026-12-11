@@ -21,11 +21,13 @@ public class SuiteCatalogTest {
         }
     }
 
-    /** Only MG4Link escapes the suite key, and only for its own pinned certificate. */
-    @Test public void onlyMg4LinkIsThirdParty() {
+    /** Only the third-party apps escape the suite key, and only for the pinned certificate. */
+    @Test public void onlyThirdPartyAppsArePinnedToTheAospKey() {
+        List<String> thirdParty = java.util.Arrays.asList(
+                "com.allgo.app.androidauto", "com.drivehub.kamera", "com.saicmotor.radio");
         for (SuiteAppState app : SuiteCatalog.apps()) {
-            if (app.packageName.equals("com.allgo.app.androidauto")) {
-                assertEquals(SuiteCatalog.MG4LINK_SIGNER, app.thirdPartySigner);
+            if (thirdParty.contains(app.packageName)) {
+                assertEquals(SuiteCatalog.AOSP_TEST_SIGNER, app.thirdPartySigner);
             } else {
                 assertNull(app.packageName, app.thirdPartySigner);
             }
