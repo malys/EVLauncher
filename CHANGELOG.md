@@ -6,6 +6,15 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-12
+
+### Changed
+
+- **Suite catalogue.** EVChargePilot is no longer offered. Two third-party apps join MG4Link:
+  MG4 360 Camera (jamakr4/MG4-360-Camera-App) and MG4 Radio (Skittle6938/MG4-Radio-Dash,
+  replaces the OEM radio package). Both are pinned to the public AOSP test key and carry the
+  third-party warning.
+
 ## [2.10.1] - 2026-12-05
 
 ### Changed
