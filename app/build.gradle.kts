@@ -10,8 +10,8 @@ android {
         applicationId = "com.evsuite.launcher"
         minSdk = 28
         targetSdk = 34
-        versionCode = 28
-        versionName = "2.11.0"
+        versionCode = 29
+        versionName = "2.12.0"
     }
 
     // Signed with the SAME platform keystore as the rest of the EVSuite (EVProfile,

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-14
+
 ### Added
 
 - **Beta switch per app.** Each EVSuite entry in the suite manager has a "Beta" switch. When it
