@@ -10,6 +10,10 @@ final class SuiteAppState {
      * which must share EVLauncher's own key instead.
      */
     final String thirdPartySigner;
+    /** The unstable build ({@code <id>.unstable}), installed next to the stable app. */
+    final boolean beta;
+    /** On a stable suite entry: the driver asked to see its unstable build too. */
+    boolean betaEnabled;
     String installedVersion;
     long installedVersionCode = -1;
     boolean disabled;
@@ -23,8 +27,18 @@ final class SuiteAppState {
     }
 
     SuiteAppState(String name, String packageName, String thirdPartySigner) {
+        this(name, packageName, thirdPartySigner, false);
+    }
+
+    SuiteAppState(String name, String packageName, String thirdPartySigner, boolean beta) {
         this.name = name;
         this.packageName = packageName;
         this.thirdPartySigner = thirdPartySigner;
+        this.beta = beta;
+    }
+
+    /** Only EVSuite apps publish an unstable build; third-party apps stay stable-only. */
+    boolean canOfferBeta() {
+        return thirdPartySigner == null && !beta;
     }
 }

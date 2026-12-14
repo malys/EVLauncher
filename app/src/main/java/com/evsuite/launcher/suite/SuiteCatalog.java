@@ -5,11 +5,17 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Fixed allowlist: an offline manifest cannot introduce an arbitrary package. */
 final class SuiteCatalog {
     private SuiteCatalog() {}
+
+    static final String UNSTABLE_SUFFIX = ".unstable";
+    private static final String PREFS = "suite_manager";
+    private static final String KEY_BETA = "beta_packages";
 
     static final String AOSP_TEST_SIGNER =
             "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8";
@@ -30,8 +36,32 @@ final class SuiteCatalog {
         return apps;
     }
 
+    /** Each stable suite entry in {@code betaOn} is followed by its unstable build. */
+    static List<SuiteAppState> apps(Set<String> betaOn) {
+        List<SuiteAppState> out = new ArrayList<>();
+        for (SuiteAppState app : apps()) {
+            out.add(app);
+            if (!app.canOfferBeta() || !betaOn.contains(app.packageName)) continue;
+            app.betaEnabled = true;
+            out.add(new SuiteAppState(app.name, app.packageName + UNSTABLE_SUFFIX, null, true));
+        }
+        return out;
+    }
+
+    static Set<String> betaPackages(Context context) {
+        return new HashSet<>(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getStringSet(KEY_BETA, new HashSet<>()));
+    }
+
+    static void setBeta(Context context, String packageName, boolean on) {
+        Set<String> betaOn = betaPackages(context);
+        if (on) betaOn.add(packageName); else betaOn.remove(packageName);
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putStringSet(KEY_BETA, betaOn).apply();
+    }
+
     static List<SuiteAppState> installed(Context context) {
-        return readInstalled(context, apps());
+        return readInstalled(context, apps(betaPackages(context)));
     }
 
     private static List<SuiteAppState> readInstalled(Context context, List<SuiteAppState> apps) {

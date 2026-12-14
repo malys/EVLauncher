@@ -131,6 +131,10 @@
     <string name="diag_send_ok">Protokoll gesendet</string>
     <string name="diag_send_failed">Senden fehlgeschlagen: %1$s</string>
     <string name="suite_third_party_warning">Drittanbieter (Skittle6938) · mit dem öffentlichen Android-Testschlüssel signiert, die Signatur beweist nicht, wer sie gebaut hat</string>
+    <string name="suite_beta_name">%1$s Beta</string>
+    <string name="suite_beta_on">Beta: an</string>
+    <string name="suite_beta_off">Beta: aus</string>
+    <string name="suite_beta_warning">Vorabversion, wird neben der stabilen App installiert</string>
     <string name="metric_cpu_temp">CPU-Temperatur</string>
     <string name="metric_wifi_signal">WLAN-Signal</string>
     <string name="metric_throughput">Netzwerkverkehr</string>

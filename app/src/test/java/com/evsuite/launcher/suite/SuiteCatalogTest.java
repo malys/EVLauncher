@@ -35,6 +35,31 @@ public class SuiteCatalogTest {
         }
     }
 
+    /** A beta row follows its stable row; third-party apps never get one. */
+    @Test public void betaAddsTheUnstableBuildNextToTheStableApp() {
+        java.util.Set<String> on = new java.util.HashSet<>(java.util.Arrays.asList(
+                "com.evsuite.tasker", "com.allgo.app.androidauto"));
+        List<String> names = new java.util.ArrayList<>();
+        for (SuiteAppState app : SuiteCatalog.apps(on)) names.add(app.packageName);
+        int stable = names.indexOf("com.evsuite.tasker");
+        assertEquals("com.evsuite.tasker.unstable", names.get(stable + 1));
+        assertFalse(names.contains("com.allgo.app.androidauto.unstable"));
+        assertEquals(SuiteCatalog.apps().size() + 1, names.size());
+    }
+
+    @Test public void betaOffByDefault() {
+        for (SuiteAppState app : SuiteCatalog.apps(java.util.Collections.emptySet())) {
+            assertFalse(app.packageName, app.beta || app.betaEnabled);
+        }
+    }
+
+    @Test public void unstableBuildsReadTheRollingPreRelease() {
+        assertEquals("https://api.github.com/repos/malys/EVTasker/releases/tags/unstable",
+                OnlineSuiteRepository.releaseApi("com.evsuite.tasker.unstable"));
+        assertNull(OnlineSuiteRepository.releaseApi("com.allgo.app.androidauto.unstable"));
+        assertNull(OnlineSuiteRepository.releaseApi("com.evsuite.unknown.unstable"));
+    }
+
     private static List<String> packages() {
         List<SuiteAppState> apps = SuiteCatalog.apps();
         List<String> names = new java.util.ArrayList<>();

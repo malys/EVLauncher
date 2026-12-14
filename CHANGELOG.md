@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Beta switch per app.** Each EVSuite entry in the suite manager has a "Beta" switch. When it
+  is on, the entry is followed by its unstable build, read from the rolling `unstable`
+  pre-release. The unstable build installs as `<id>.unstable`, next to the stable app, which is
+  left untouched. Third-party apps (MG4Link, 360 Camera, Radio) stay stable-only.
+
 ### Removed
 
 - **EVProfile leaves the suite catalogue.** EVProfile is frozen; the suite manager no longer

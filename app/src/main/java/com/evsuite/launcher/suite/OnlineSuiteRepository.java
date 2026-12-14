@@ -78,7 +78,12 @@ final class OnlineSuiteRepository {
     }
 
     static String releaseApi(String packageName) {
-        return RELEASE_APIS.get(packageName);
+        if (!packageName.endsWith(SuiteCatalog.UNSTABLE_SUFFIX)) return RELEASE_APIS.get(packageName);
+        // Suite apps publish their unstable build as the rolling pre-release tagged "unstable".
+        String stable = packageName.substring(0,
+                packageName.length() - SuiteCatalog.UNSTABLE_SUFFIX.length());
+        String api = stable.startsWith("com.evsuite.") ? RELEASE_APIS.get(stable) : null;
+        return api == null ? null : api.replace("/releases/latest", "/releases/tags/unstable");
     }
 
     private static void readRelease(SuiteAppState app, String api) throws Exception {
@@ -97,8 +102,9 @@ final class OnlineSuiteRepository {
                 String name = asset.optString("name", "").toLowerCase(Locale.US);
                 String url = asset.optString("browser_download_url", "");
                 // A third party names its APK its own way; `releases/latest` is never a prerelease.
-                boolean stable = app.thirdPartySigner != null || isStableAsset(name);
-                if (name.endsWith(".apk") && stable && isAllowedUrl(url)) {
+                boolean wanted = app.beta ? isUnstableAsset(name)
+                        : app.thirdPartySigner != null || isStableAsset(name);
+                if (name.endsWith(".apk") && wanted && isAllowedUrl(url)) {
                     String assetVersion = versionFromAssetName(name);
                     String tagVersion = release.optString("tag_name", "").replaceFirst("^[vV]", "");
                     app.localVersion = assetVersion == null ? tagVersion : assetVersion;
@@ -213,6 +219,11 @@ final class OnlineSuiteRepository {
     /** Every suite release ships its stable APK as {@code <App>-stable-<version>.apk}. */
     static boolean isStableAsset(String name) {
         return !name.contains("unstable") && (name.contains("stable") || name.contains("release"));
+    }
+
+    /** The unstable pre-release ships {@code <App>-unstable-<version>.<build>.apk}. */
+    static boolean isUnstableAsset(String name) {
+        return name.contains("-unstable-");
     }
 
     static String versionFromAssetName(String name) {

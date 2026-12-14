@@ -85,7 +85,13 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         repositoryStatus.setText(R.string.suite_online_ready);
         serviceButton.setText(ServiceMode.isActive(this)
                 ? R.string.service_mode_off : R.string.service_mode_on);
-        list.setAdapter(new SuiteAppAdapter(apps, this::onAction));
+        list.setAdapter(new SuiteAppAdapter(apps, new SuiteAppAdapter.Listener() {
+            @Override public void onAction(SuiteAppState app) { SuiteManagerActivity.this.onAction(app); }
+            @Override public void onBeta(SuiteAppState app) {
+                SuiteCatalog.setBeta(SuiteManagerActivity.this, app.packageName, !app.betaEnabled);
+                refresh();
+            }
+        }));
     }
 
     private void toggleServiceMode() {

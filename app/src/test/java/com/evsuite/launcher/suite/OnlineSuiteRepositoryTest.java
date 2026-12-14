@@ -29,4 +29,11 @@ public class OnlineSuiteRepositoryTest {
         assertNull(OnlineSuiteRepository.versionFromAssetName("EVTasker-stable.apk"));
         assertNull(OnlineSuiteRepository.versionFromAssetName("EVTasker-stable-1.4.12.zip"));
     }
+
+    @Test public void unstableAssetPattern() {
+        assertTrue(OnlineSuiteRepository.isUnstableAsset("evtasker-unstable-2.28.0.117.apk"));
+        assertFalse(OnlineSuiteRepository.isUnstableAsset("evtasker-stable-2.28.0.apk"));
+        assertEquals("2.28.0.117",
+                OnlineSuiteRepository.versionFromAssetName("evtasker-unstable-2.28.0.117.apk"));
+    }
 }

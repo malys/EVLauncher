@@ -131,6 +131,10 @@
     <string name="diag_send_ok">Registro enviado</string>
     <string name="diag_send_failed">No se pudo enviar: %1$s</string>
     <string name="suite_third_party_warning">Terceros (Skittle6938) · firmada con la clave de prueba pública de Android: la firma no demuestra quién la creó</string>
+    <string name="suite_beta_name">%1$s beta</string>
+    <string name="suite_beta_on">Beta: sí</string>
+    <string name="suite_beta_off">Beta: no</string>
+    <string name="suite_beta_warning">Versión preliminar, se instala junto a la app estable</string>
     <string name="metric_cpu_temp">Temperatura CPU</string>
     <string name="metric_wifi_signal">Señal Wi-Fi</string>
     <string name="metric_throughput">Tráfico de red</string>
