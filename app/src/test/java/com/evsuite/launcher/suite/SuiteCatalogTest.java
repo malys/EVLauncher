@@ -5,14 +5,15 @@ import org.junit.Test;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
 
 public class SuiteCatalogTest {
-    /** The legacy `.offline` id made EVProfile undetectable: it is no longer published. */
-    @Test public void listsTheStableEvProfileApplicationId() {
-        assertTrue(packages().contains("com.evsuite.profile"));
+    /** EVProfile is frozen (2026-10-24): the suite manager no longer offers it. */
+    @Test public void doesNotListEvProfile() {
+        assertFalse(packages().contains("com.evsuite.profile"));
+        assertNull(OnlineSuiteRepository.releaseApi("com.evsuite.profile"));
     }
 
     @Test public void everyCatalogueEntryHasAReleaseEndpoint() {

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Removed
+
+- **EVProfile leaves the suite catalogue.** EVProfile is frozen; the suite manager no longer
+  lists it or looks up its releases. An installed copy is untouched and stays usable.
+
 ## [2.11.0] - 2026-12-12
 
 ### Changed

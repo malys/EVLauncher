@@ -31,7 +31,6 @@ final class OnlineSuiteRepository {
     private static final Map<String, String> RELEASE_APIS = new HashMap<>();
 
     static {
-        RELEASE_APIS.put("com.evsuite.profile", "https://api.github.com/repos/malys/EVProfile/releases/latest");
         RELEASE_APIS.put("com.evsuite.tasker", "https://api.github.com/repos/malys/EVTasker/releases/latest");
         RELEASE_APIS.put("com.evsuite.abrp", "https://api.github.com/repos/malys/EVABRPUploader/releases/latest");
         RELEASE_APIS.put("com.evsuite.swipe", "https://api.github.com/repos/malys/EVSwipe/releases/latest");
