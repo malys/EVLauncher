@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-28
+
 ### Added
 
 - **Updates download by themselves on Wi-Fi.** While Wi-Fi has internet, the launcher checks the
