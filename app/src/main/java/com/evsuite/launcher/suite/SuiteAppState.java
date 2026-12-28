@@ -20,6 +20,10 @@ final class SuiteAppState {
     String localVersion;
     String changelog;
     String downloadUrl;
+    /** What the offered APK must hash to, as GitHub publishes it; null when it does not. */
+    String sha256;
+    /** The offered APK is already in the private cache, verified. */
+    boolean downloaded;
     Action action = Action.NONE;
 
     SuiteAppState(String name, String packageName) {
@@ -35,6 +39,16 @@ final class SuiteAppState {
         this.packageName = packageName;
         this.thirdPartySigner = thirdPartySigner;
         this.beta = beta;
+    }
+
+    /** Offers {@link #localVersion}: an install, an update, or nothing when it is not newer. */
+    void offerLocalVersion() {
+        if (installedVersion == null) action = Action.INSTALL;
+        else if (VersionOrder.isNewer(localVersion, installedVersion)) action = Action.UPDATE;
+    }
+
+    boolean isOffered() {
+        return action == Action.INSTALL || action == Action.UPDATE;
     }
 
     /** Only EVSuite apps publish an unstable build; third-party apps stay stable-only. */

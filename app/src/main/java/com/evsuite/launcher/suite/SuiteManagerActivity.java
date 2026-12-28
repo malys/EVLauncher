@@ -30,7 +30,8 @@ import java.io.FileInputStream;
 import java.io.OutputStream;
 
 /**
- * User-initiated release check. A confirmed download installs itself where the build holds
+ * Release check on opening and on Refresh; updates may already wait in the cache
+ * ({@link SuiteAutoDownload}). A confirmed download installs itself where the build holds
  * INSTALL_PACKAGES ({@link SuiteInstaller}); otherwise the verified APK is exported for a manual
  * install, as before.
  */
@@ -117,7 +118,8 @@ public final class SuiteManagerActivity extends AppCompatActivity {
                 .setMessage(notes + "\n\n" + getString(SuiteInstaller.available(this)
                         ? R.string.suite_auto_install_help : R.string.suite_manual_install_help))
                 .setNegativeButton(R.string.suite_cancel, null)
-                .setPositiveButton(R.string.suite_confirm_download, (dialog, which) -> download(app))
+                .setPositiveButton(app.downloaded
+                        ? R.string.suite_confirm_install : R.string.suite_confirm_download, (dialog, which) -> download(app))
                 .show();
     }
 

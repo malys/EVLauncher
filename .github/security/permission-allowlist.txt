@@ -39,9 +39,11 @@ android.permission.PACKAGE_USAGE_STATS
 android.permission.ACCESS_FINE_LOCATION
 android.permission.ACCESS_COARSE_LOCATION
 
-# --- User-initiated EVSuite release checks ---
-# Used only when the EVSuite screen checks GitHub or downloads a user-confirmed APK.
-# There is no background check, self-update, silent installer, or remote-control path.
+# --- Catalogue release checks and downloads ---
+# Fixed GitHub repositories only, host allowlist on every redirect hop. The Catalogue screen checks
+# when opened. While Wi-Fi has internet, at most once an hour, the launcher also checks in the
+# background and downloads the updates of installed catalogue apps into its private cache (owner
+# choice 2026-12-28), verified by digest and signer. No silent install, no remote-control path.
 android.permission.INTERNET
 
 # --- Vehicle cards on the metrics page ---

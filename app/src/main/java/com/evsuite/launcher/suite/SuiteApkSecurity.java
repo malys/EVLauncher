@@ -7,6 +7,9 @@ import android.content.pm.Signature;
 import android.util.Log;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.util.Collections;
 import java.util.HashSet;
@@ -84,6 +87,16 @@ final class SuiteApkSecurity {
             for (byte value : bytes) hex.append(String.format("%02x", value & 0xff));
             result.add(hex.toString());
         }
+    }
+
+    static String sha256(File file) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (InputStream input = new FileInputStream(file)) {
+            byte[] buffer = new byte[64 * 1024];
+            int count;
+            while ((count = input.read(buffer)) != -1) digest.update(buffer, 0, count);
+        }
+        return String.format("%064x", new BigInteger(1, digest.digest()));
     }
 
     private static String shortest(Set<String> fingerprints) {

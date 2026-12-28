@@ -6,6 +6,23 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Updates download by themselves on Wi-Fi.** While Wi-Fi has internet, the launcher checks the
+  catalogue at most once an hour and downloads the updates of the installed apps. The entry then
+  says "downloaded" and its button installs, also without a network. Nothing is installed without
+  your confirmation, and mobile data is never used.
+
+### Fixed
+
+- **Third-party apps offer their updates.** MG4 Radio's repository was renamed, and the check
+  stopped at GitHub's redirect. MG4 360 Camera has published only prereleases since 0.9, and the
+  check read stable releases only. MG4 Radio also keeps the same version name in every release: the
+  installed one is now recognised by the SHA-256 of its file.
+- The malys fork of MG4 360 Camera is offered the fork's builds, not the original's.
+- An app installed as a beta is offered the final release of the same number.
+- Downloads are checked against the SHA-256 that GitHub publishes, on top of the signer check.
+
 ## [2.12.0] - 2026-12-14
 
 ### Added

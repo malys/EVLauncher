@@ -2,6 +2,9 @@ package com.evsuite.launcher.suite;
 
 import org.junit.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -28,6 +31,39 @@ public class OnlineSuiteRepositoryTest {
         assertEquals("2.2.7", OnlineSuiteRepository.versionFromAssetName("mg4link_2.2.7.apk"));
         assertNull(OnlineSuiteRepository.versionFromAssetName("EVTasker-stable.apk"));
         assertNull(OnlineSuiteRepository.versionFromAssetName("EVTasker-stable-1.4.12.zip"));
+    }
+
+    @Test public void prereleasesAreOfferedOnlyWhereAsked() {
+        List<OnlineSuiteRepository.Release> releases = Arrays.asList(
+                release("0.9.10", true, "aa"), release("0.9.9", true, "bb"), release("0.8.14", false, "cc"));
+        assertEquals("0.9.10", OnlineSuiteRepository.latest(releases, true).version);
+        assertEquals("0.8.14", OnlineSuiteRepository.latest(releases, false).version);
+        assertNull(OnlineSuiteRepository.latest(releases.subList(0, 2), false));
+    }
+
+    /** MG4 Radio says A9_Radio_V1.0.0.115 in every release: only the file tells them apart. */
+    @Test public void theInstalledReleaseIsRecognisedByItsFile() {
+        List<OnlineSuiteRepository.Release> releases = Arrays.asList(
+                release("1.6.6-beta.11", true, "aa"), release("1.6.5", false, "bb"), release("1.6.4", false, null));
+        String factory = "A9_Radio_V1.0.0.115";
+        assertEquals("1.6.5", OnlineSuiteRepository.installedVersion(releases, "bb", factory));
+        assertEquals(factory, OnlineSuiteRepository.installedVersion(releases, "ff", factory));
+        assertTrue(VersionOrder.isNewer("1.6.5", factory));
+    }
+
+    @Test public void theCameraForkFollowsItsOwnReleases() {
+        String upstream = OnlineSuiteRepository.releaseApi("com.drivehub.kamera");
+        assertEquals(upstream, OnlineSuiteRepository.releaseApi("com.drivehub.kamera", null));
+        assertEquals(upstream, OnlineSuiteRepository.releaseApi("com.drivehub.kamera", "0.9.10"));
+        for (String fork : Arrays.asList("0.9.10-malys.73", "0.9.9.72")) {
+            assertTrue(fork, OnlineSuiteRepository.releaseApi("com.drivehub.kamera", fork)
+                    .contains("/malys/MG4-360-Camera-App/"));
+            assertTrue(fork, VersionOrder.isNewer("0.9.10-malys.74", fork));
+        }
+    }
+
+    private static OnlineSuiteRepository.Release release(String version, boolean prerelease, String sha256) {
+        return new OnlineSuiteRepository.Release(version, prerelease, "https://github.com/x.apk", sha256, "");
     }
 
     @Test public void unstableAssetPattern() {

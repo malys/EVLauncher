@@ -35,9 +35,11 @@ helps; a working exploit is not required.
 
 ## Design decisions you should know about
 
-- **Neither channel self-updates in the background.** There is no background release check,
-  `pm install` path or privileged UID. Network activity starts only when the user opens
-  the Catalogue and refreshes or confirms a download.
+- **Updates download in the background, and never install there (owner choice 2026-12-28).** While
+  Wi-Fi has internet, at most once an hour, the launcher checks the catalogue's fixed repositories
+  and downloads the updates of installed apps into its private cache, through the same gates as
+  below. Mobile data is never used. There is no `pm install` path or privileged UID. Any other
+  network activity starts when the user opens the Catalogue, refreshes it or confirms a download.
 - **The manual downloader fails closed, twice.** The APK URL comes from a remote JSON
   document and is never trusted: https only, **exact-match** host allowlist (never a suffix
   test, so `github.com.attacker.net` is rejected), re-checked immediately before the URL
@@ -49,7 +51,8 @@ helps; a working exploit is not required.
   them again, then installs that private file through a `PackageInstaller` session
   (`INSTALL_PACKAGES`, signature-level). Without that grant, or when the platform refuses,
   it exports through Android's document picker for a manual install in Files, as before.
-  Private temporary APKs are deleted after success, failure, cancellation, and startup.
+  Private temporary APKs are deleted after success, failure and cancellation; one that waits for
+  its confirmation stays until it is installed or a newer release replaces it.
 - **The remote version string never reaches a path raw.** It is reduced to `[a-z0-9._-]`
   before becoming a file name, and there is a unit test for `../../etc/passwd`.
 - **The previous third-party update server is gone.** Earlier versions fetched a manifest

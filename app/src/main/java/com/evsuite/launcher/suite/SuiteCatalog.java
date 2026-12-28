@@ -1,6 +1,7 @@
 package com.evsuite.launcher.suite;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 
@@ -48,15 +49,19 @@ final class SuiteCatalog {
         return out;
     }
 
+    static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
     static Set<String> betaPackages(Context context) {
-        return new HashSet<>(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return new HashSet<>(prefs(context)
                 .getStringSet(KEY_BETA, new HashSet<>()));
     }
 
     static void setBeta(Context context, String packageName, boolean on) {
         Set<String> betaOn = betaPackages(context);
         if (on) betaOn.add(packageName); else betaOn.remove(packageName);
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        prefs(context).edit()
                 .putStringSet(KEY_BETA, betaOn).apply();
     }
 

@@ -15,6 +15,9 @@ public final class SuiteRepository {
     public static List<SuiteAppState> inspect(Context context, File keep) {
         return OnlineSuiteRepository.inspect(context, keep);
     }
+    static List<SuiteAppState> check(Context context) {
+        return OnlineSuiteRepository.check(context);
+    }
     public static SuiteDownload download(Context context, SuiteAppState app) {
         return OnlineSuiteRepository.download(context, app);
     }

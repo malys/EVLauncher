@@ -36,12 +36,14 @@ and every `Intent` resolution is a failure path that has to degrade, not throw.
 |---|---|---|
 | Application id | `com.evsuite.launcher` | `com.evsuite.launcher.unstable` |
 | Published by | `v*` tag → `release.yml` | push to `master` → `unstable.yml`, rolling `unstable` tag |
-| `INTERNET` | manual EVSuite checks only | manual EVSuite checks only |
+| `INTERNET` | Catalogue checks and downloads only | same |
 | Self-updater | none in the background; Catalogue installs on confirmation | same |
 
-Neither channel checks for updates automatically. The Catalogue screen (formerly "EVSuite")
-checks only after an explicit Refresh, shows release notes, and downloads only after
-confirmation. It verifies the fixed package and suite certificate, then installs that file
+While Wi-Fi has internet, `SuiteAutoDownload` checks the catalogue at most once an hour and
+downloads the updates of installed apps into the private cache (owner choice 2026-12-28). It
+never installs, never uses mobile data, and never fetches an app that is not installed. The
+Catalogue screen (formerly "EVSuite") checks when opened and on Refresh, shows release notes, and
+installs only after confirmation. It verifies the fixed package and suite certificate, then installs that file
 through a `PackageInstaller` session (`SuiteInstaller`, `INSTALL_PACKAGES`, owner choice
 2026-11-29, as MG4Link installs). Without the grant, or when the platform refuses the session,
 it exports through Android's document picker for a manual install in Files, as before. Every
@@ -56,7 +58,7 @@ Adding a permission means editing the allowlist **with a justification** in the 
 
 Current surface: `QUERY_ALL_PACKAGES` (drawer), `ACCESS_NETWORK_STATE` +
 `ACCESS_WIFI_STATE` (system-info page, read-only, never SSID/BSSID/MAC), `INTERNET` only for
-the user-initiated EVSuite release manager, and `CAR_ENERGY` + `CAR_VENDOR_EXTENSION` for the
+the Catalogue's release checks and downloads, and `CAR_ENERGY` + `CAR_VENDOR_EXTENSION` for the
 read-only vehicle page. The manager uses fixed GitHub repositories and fails closed on URL,
 identity or signature. It follows the stable/offline releases of all five suite applications.
 

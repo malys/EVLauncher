@@ -3,12 +3,13 @@
     <string name="suite_title">Catalogo</string>
     <string name="suite_repository">Fonte delle versioni</string>
     <string name="suite_refresh">Aggiorna</string>
-    <string name="suite_online_ready">Release GitHub · verifica della firma attiva</string>
+    <string name="suite_online_ready">Aggiornamenti scaricati via Wi-Fi · installati solo se confermi</string>
     <string name="suite_stable_offline">Canale stabile · solo app installate</string>
     <string name="suite_loading">Verifica delle app e delle release GitHub…</string>
     <string name="suite_installed">Installata · %1$s</string>
     <string name="suite_not_installed">Non installata</string>
     <string name="suite_update_available">Aggiornamento %1$s → %2$s</string>
+    <string name="suite_update_downloaded">Aggiornamento %1$s → %2$s · scaricato</string>
     <string name="suite_ready_to_install">Pronta per l’installazione · %1$s</string>
     <string name="suite_up_to_date">Aggiornata · %1$s</string>
     <string name="suite_downloading">Download di %1$s…</string>

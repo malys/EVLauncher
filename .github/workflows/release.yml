@@ -89,10 +89,10 @@ jobs:
           body: |
             ## EVLauncher ${{ github.ref_name }}
 
-            This build has **no background updater**. The Catalogue screen checks
-            allowlisted GitHub releases only after the user opens it, shows the changelog,
-            and installs a verified APK once the driver confirms it (exported for a manual
-            install when the platform refuses).
+            While Wi-Fi has internet, this build downloads the updates of the installed catalogue
+            apps from allowlisted GitHub releases. It **installs nothing by itself**: the Catalogue
+            screen shows the changelog and installs a verified APK once the driver confirms it
+            (exported for a manual install when the platform refuses).
 
             ### Install
             Copy the APK to a USB stick, open the car's Files app and tap it. Then set it

@@ -15,7 +15,14 @@ final class VersionOrder {
             int r = i < right.length ? right[i] : 0;
             if (l != r) return l > r;
         }
-        return false;
+        return build(candidate) > build(installed);
+    }
+
+    /** The 5 of {@code 2.3.2-beta5}, the 74 of {@code 0.9.10-malys.74}; a final release tops them all. */
+    private static int build(String version) {
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("-[A-Za-z]+\\.?(\\d{1,9})$").matcher(version == null ? "" : version);
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : Integer.MAX_VALUE;
     }
 
     private static int[] segments(String version) {

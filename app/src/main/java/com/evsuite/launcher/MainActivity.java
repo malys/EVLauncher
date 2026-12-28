@@ -6,6 +6,7 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.evsuite.launcher.suite.SuiteAutoDownload;
 
 /**
  * Hosts the two-page home carousel ({@link HomePagerAdapter}) and the bottom pagination
@@ -37,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
         // (state restore doesn't reliably fire onPageSelected for the initial position).
         pager.post(() -> updateIndicator(pager.getCurrentItem()));
 
-        // Unstable builds check the pre-release channel on launch and download in the
+        SuiteAutoDownload.start(this);
     }
 
     /** Highlights the bar of the current page and shrinks the others (SAIC-style pagination). */

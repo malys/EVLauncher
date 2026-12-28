@@ -91,8 +91,8 @@ Android settings. Favorites are stored per-app, so they are reset.
   (`FLAG_SYSTEM`) and provides a **back** button to return home.
 - **App info shortcut**: **long-press** any entry in the app drawer to jump straight to
   its Android app-info screen.
-- **Catalogue**: the **Catalogue** button checks stable/offline GitHub releases only
-  on request, shows changelogs, and installs a verified APK once confirmed, or exports it
+- **Catalogue**: the **Catalogue** button checks the GitHub releases of its apps, shows
+  changelogs (updates already downloaded on Wi-Fi say so), and installs a verified APK once confirmed, or exports it
   for a manual install when the platform refuses (see [Install](#install)).
 - **EVSuite theme**: dark Material 3 on the shared `ev_*` colour and spacing
   tokens, with the suite's 72 dp touch target. Dark is imposed rather than
@@ -198,7 +198,7 @@ included as the `:evhardware` subproject — clone with `--recurse-submodules`, 
 
 ```
 mise run build            # stable debug APK
-mise run build-unstable   # unstable debug APK (manual updates only)
+mise run build-unstable   # unstable debug APK (updates installed on request only)
 mise run test             # JVM unit tests, both channels
 mise run permissions      # permission-drift gate, same check the CI runs
 ```
@@ -225,13 +225,14 @@ evsuite.key.password=…
 ### Channels
 Two build flavors, like the sibling apps:
 
-- **stable** — tagged releases with no background self-update.
-- **unstable** — a pre-release published on every push to `master`, also without
-  background self-update. Application id
+- **stable** — tagged releases.
+- **unstable** — a pre-release published on every push to `master`. Application id
   `com.evsuite.launcher.unstable`, so it installs beside a stable build (only one
   of the two can be the default home at a time).
 
-Both channels update on request only. The Catalogue validates HTTPS and the GitHub allowlist
+Both channels install on request only. While Wi-Fi has internet, the updates of installed apps
+download by themselves into the private cache, at most one check an hour, never on mobile data;
+the Catalogue then says "downloaded". The Catalogue validates HTTPS and the GitHub allowlist
 at every redirect, verifies package identity and the suite certificate, then installs that
 file through a `PackageInstaller` session after the driver confirms (owner choice
 2026-11-29). Without `INSTALL_PACKAGES`, or when the platform refuses, it asks Android where

@@ -114,7 +114,7 @@
     <string name="suite_title">Catalogue</string>
     <string name="suite_repository">Source des versions</string>
     <string name="suite_refresh">Actualiser</string>
-    <string name="suite_online_ready">Releases GitHub · vérification de signature active</string>
+    <string name="suite_online_ready">Mises à jour téléchargées en Wi-Fi · installées seulement si vous confirmez</string>
     <string name="suite_stable_offline">Canal stable · applications installées uniquement</string>
     <string name="suite_loading">Vérification des applications et releases GitHub…</string>
     <string name="suite_installed">Installée · %1$s</string>
@@ -125,6 +125,7 @@
     <string name="suite_beta_off">Bêta : non</string>
     <string name="suite_beta_warning">Préversion, installée à côté de l’app stable</string>
     <string name="suite_update_available">Mise à jour %1$s → %2$s</string>
+    <string name="suite_update_downloaded">Mise à jour %1$s → %2$s · téléchargée</string>
     <string name="suite_ready_to_install">Prête à installer · %1$s</string>
     <string name="suite_up_to_date">À jour · %1$s</string>
     <string name="suite_downloading">Téléchargement de %1$s…</string>

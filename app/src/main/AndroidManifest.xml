@@ -32,8 +32,9 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-    <!-- Used only after the user opens EVSuite and taps Refresh or Download. There is no
-         background check, self-update, installer permission, or privileged UID. -->
+    <!-- Catalogue only: the release checks and downloads of its fixed GitHub repositories. In the
+         background only while Wi-Fi has internet, and only for updates of installed apps, kept in
+         the private cache; nothing is installed without the driver. See SuiteAutoDownload.java. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Vehicle cards on the metrics page: READ ONLY, and the minimum for the values shown.
