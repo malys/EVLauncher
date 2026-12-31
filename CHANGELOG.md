@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-31
+
 ### Added
 
 - **EVChargePilot is back in the Catalogue**, stable and beta.
