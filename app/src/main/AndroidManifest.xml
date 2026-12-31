@@ -61,6 +61,11 @@
     <uses-permission android:name="android.permission.INSTALL_PACKAGES"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- Catalogue only: deletes from the public Downloads folder the catalogue APKs the installed
+         apps have overtaken. Asked for when the Catalogue opens; useless from Android 10 on. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

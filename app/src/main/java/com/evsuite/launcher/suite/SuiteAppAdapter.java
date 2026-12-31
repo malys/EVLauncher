@@ -40,6 +40,9 @@ final class SuiteAppAdapter extends RecyclerView.Adapter<SuiteAppAdapter.Holder>
         if (app.thirdPartySigner != null) {
             status += "\n" + holder.itemView.getContext().getString(R.string.suite_third_party_warning);
         }
+        if (app.thirdPartySigner != null && app.betaEnabled) {
+            status += "\n" + holder.itemView.getContext().getString(R.string.suite_beta_replaces);
+        }
         if (app.beta) status += "\n" + holder.itemView.getContext().getString(R.string.suite_beta_warning);
         holder.status.setText(status);
         holder.beta.setVisibility(app.canOfferBeta() ? View.VISIBLE : View.GONE);

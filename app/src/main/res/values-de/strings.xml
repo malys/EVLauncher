@@ -135,6 +135,9 @@
     <string name="suite_beta_on">Beta: an</string>
     <string name="suite_beta_off">Beta: aus</string>
     <string name="suite_beta_warning">Vorabversion, wird neben der stabilen App installiert</string>
+    <string name="suite_beta_replaces">Vorabversionen werden angeboten und ersetzen die installierte App</string>
+    <string name="suite_downloads_cleaned">Veraltete APKs aus Downloads gelöscht: %1$d</string>
+    <string name="suite_downloads_refused">Speicherzugriff verweigert: Veraltete APKs bleiben in Downloads</string>
     <string name="metric_cpu_temp">CPU-Temperatur</string>
     <string name="metric_wifi_signal">WLAN-Signal</string>
     <string name="metric_throughput">Netzwerkverkehr</string>

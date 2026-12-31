@@ -49,6 +49,12 @@ public final class SuiteManagerActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> saveApk = registerForActivityResult(
             new ActivityResultContracts.CreateDocument(APK_MIME),
             this::copyPendingApk);
+    private final ActivityResultLauncher<String> askStorage = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) refresh();
+                // The list is usable without it; only the Downloads clean-up is missing.
+                else Toast.makeText(this, R.string.suite_downloads_refused, Toast.LENGTH_LONG).show();
+            });
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,6 +71,9 @@ public final class SuiteManagerActivity extends AppCompatActivity {
             if (path != null) pendingApk = new File(path);
         }
         refresh();
+        if (savedInstanceState == null && DownloadsCleaner.supported() && !DownloadsCleaner.allowed(this)) {
+            askStorage.launch(DownloadsCleaner.PERMISSION);
+        }
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -76,14 +85,16 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         repositoryStatus.setText(R.string.suite_loading);
         File keep = pendingApk;
         executor.execute(() -> {
+            int cleaned = DownloadsCleaner.clean(this);
             java.util.List<SuiteAppState> apps = SuiteRepository.inspect(this, keep);
-            runOnUiThread(() -> render(apps));
+            runOnUiThread(() -> render(apps, cleaned));
         });
     }
 
-    private void render(java.util.List<SuiteAppState> apps) {
+    private void render(java.util.List<SuiteAppState> apps, int cleaned) {
         if (isFinishing() || isDestroyed()) return;
-        repositoryStatus.setText(R.string.suite_online_ready);
+        repositoryStatus.setText(cleaned > 0 ? getString(R.string.suite_downloads_cleaned, cleaned)
+                : getString(R.string.suite_online_ready));
         serviceButton.setText(ServiceMode.isActive(this)
                 ? R.string.service_mode_off : R.string.service_mode_on);
         list.setAdapter(new SuiteAppAdapter(apps, new SuiteAppAdapter.Listener() {

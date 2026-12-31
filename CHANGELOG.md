@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- **EVChargePilot is back in the Catalogue**, stable and beta.
+- **Beta button on every entry.** MG4Link, MG4 360 Camera and MG4 Radio now have it too. They have
+  one package only, so their betas replace the installed app. 360 Camera starts with it on, because
+  it has published only pre-releases since 0.9.
+- **Obsolete APKs leave Downloads.** When the Catalogue opens or refreshes, it deletes the APKs of
+  its apps that are older than the installed version, or already installed, and says how many. Other
+  files stay. Android asks for storage access the first time.
+
 ## [2.13.0] - 2026-12-28
 
 ### Added

@@ -124,6 +124,9 @@
     <string name="suite_beta_on">Bêta : oui</string>
     <string name="suite_beta_off">Bêta : non</string>
     <string name="suite_beta_warning">Préversion, installée à côté de l’app stable</string>
+    <string name="suite_beta_replaces">Les préversions sont proposées et remplacent l’app installée</string>
+    <string name="suite_downloads_cleaned">APK obsolètes supprimés de Téléchargements : %1$d</string>
+    <string name="suite_downloads_refused">Accès au stockage refusé : les APK obsolètes restent dans Téléchargements</string>
     <string name="suite_update_available">Mise à jour %1$s → %2$s</string>
     <string name="suite_update_downloaded">Mise à jour %1$s → %2$s · téléchargée</string>
     <string name="suite_ready_to_install">Prête à installer · %1$s</string>

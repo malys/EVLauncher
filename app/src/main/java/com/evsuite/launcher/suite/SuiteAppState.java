@@ -12,7 +12,10 @@ final class SuiteAppState {
     final String thirdPartySigner;
     /** The unstable build ({@code <id>.unstable}), installed next to the stable app. */
     final boolean beta;
-    /** On a stable suite entry: the driver asked to see its unstable build too. */
+    /**
+     * The driver asked for betas. A suite entry is then followed by its unstable build; a
+     * third-party entry has one package only, so its prereleases become its updates.
+     */
     boolean betaEnabled;
     String installedVersion;
     long installedVersionCode = -1;
@@ -22,6 +25,8 @@ final class SuiteAppState {
     String downloadUrl;
     /** What the offered APK must hash to, as GitHub publishes it; null when it does not. */
     String sha256;
+    /** The offered APK comes from a GitHub prerelease. */
+    boolean prerelease;
     /** The offered APK is already in the private cache, verified. */
     boolean downloaded;
     Action action = Action.NONE;
@@ -51,8 +56,8 @@ final class SuiteAppState {
         return action == Action.INSTALL || action == Action.UPDATE;
     }
 
-    /** Only EVSuite apps publish an unstable build; third-party apps stay stable-only. */
+    /** Every entry has the switch, except the unstable row that the switch itself adds. */
     boolean canOfferBeta() {
-        return thirdPartySigner == null && !beta;
+        return !beta;
     }
 }

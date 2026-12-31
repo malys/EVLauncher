@@ -35,7 +35,7 @@ final class OnlineSuiteRepository {
     private static final String KEY_DOWNLOADED = "downloaded_";
     /** The cached APKs and what is remembered of them change together. */
     private static final Object CACHE_LOCK = new Object();
-    private static final String CAMERA = "com.drivehub.kamera";
+    static final String CAMERA = "com.drivehub.kamera";
     /** {@code 0.9.10-malys.74}, or {@code 0.9.9.72} before 2026-12-27; upstream has three numbers. */
     private static final String CAMERA_FORK_VERSION = ".*-malys\\..*|\\d+(\\.\\d+){3}";
     private static final String CAMERA_FORK_API =
@@ -44,6 +44,7 @@ final class OnlineSuiteRepository {
 
     static {
         RELEASE_APIS.put("com.evsuite.tasker", "https://api.github.com/repos/malys/EVTasker/releases/latest");
+        RELEASE_APIS.put("com.evsuite.chargepilot", "https://api.github.com/repos/malys/EVChargePilot/releases/latest");
         RELEASE_APIS.put("com.evsuite.abrp", "https://api.github.com/repos/malys/EVABRPUploader/releases/latest");
         RELEASE_APIS.put("com.evsuite.swipe", "https://api.github.com/repos/malys/EVSwipe/releases/latest");
         RELEASE_APIS.put("com.evsuite.launcher", "https://api.github.com/repos/malys/EVLauncher/releases/latest");
@@ -171,12 +172,13 @@ final class OnlineSuiteRepository {
                 app.installedVersion = installedVersion(releases, installed, app.installedVersion);
             }
         }
-        // The camera has published nothing but prereleases since 0.9; the other two stay on stable.
-        Release latest = latest(releases, app.thirdPartySigner == null || CAMERA.equals(app.packageName));
+        // A suite endpoint already answers the one channel its row stands for.
+        Release latest = latest(releases, app.thirdPartySigner == null || app.betaEnabled);
         if (latest == null) return;
         app.localVersion = latest.version;
         app.downloadUrl = latest.url;
         app.sha256 = latest.sha256;
+        app.prerelease = latest.prerelease;
         app.changelog = latest.notes;
         app.offerLocalVersion();
     }
@@ -241,6 +243,8 @@ final class OnlineSuiteRepository {
         try {
             JSONObject record = new JSONObject(saved);
             String sha256 = record.getString("sha256");
+            // Fetched before the driver switched the betas off.
+            if (app.thirdPartySigner != null && !app.betaEnabled && record.optBoolean("prerelease")) return;
             if (app.downloadUrl == null) {
                 app.localVersion = record.getString("version");
                 app.changelog = record.optString("notes", "");
@@ -257,6 +261,7 @@ final class OnlineSuiteRepository {
         if (app.sha256 == null) return;
         SuiteCatalog.prefs(context).edit().putString(KEY_DOWNLOADED + app.packageName, new JSONObject()
                 .put("version", app.localVersion).put("sha256", app.sha256)
+                .put("prerelease", app.prerelease)
                 .put("notes", app.changelog).toString()).apply();
     }
 

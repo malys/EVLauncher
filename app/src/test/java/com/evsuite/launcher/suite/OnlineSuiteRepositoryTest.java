@@ -39,6 +39,13 @@ public class OnlineSuiteRepositoryTest {
         assertEquals("0.9.10", OnlineSuiteRepository.latest(releases, true).version);
         assertEquals("0.8.14", OnlineSuiteRepository.latest(releases, false).version);
         assertNull(OnlineSuiteRepository.latest(releases.subList(0, 2), false));
+        // MG4Link: the APK name carries no readable version for a beta, the tag does.
+        assertNull(OnlineSuiteRepository.versionFromAssetName("mg4link_2.3.3-beta5.apk"));
+        List<OnlineSuiteRepository.Release> link = Arrays.asList(
+                release("2.3.3-beta4", true, "aa"), release("2.3.3-beta5", true, "bb"), release("2.3.2", false, "cc"));
+        assertEquals("2.3.3-beta5", OnlineSuiteRepository.latest(link, true).version);
+        assertEquals("2.3.2", OnlineSuiteRepository.latest(link, false).version);
+        assertFalse(VersionOrder.isNewer("2.3.2", "2.3.3-beta5"));
     }
 
     /** MG4 Radio says A9_Radio_V1.0.0.115 in every release: only the file tells them apart. */

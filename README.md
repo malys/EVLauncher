@@ -93,7 +93,9 @@ Android settings. Favorites are stored per-app, so they are reset.
   its Android app-info screen.
 - **Catalogue**: the **Catalogue** button checks the GitHub releases of its apps, shows
   changelogs (updates already downloaded on Wi-Fi say so), and installs a verified APK once confirmed, or exports it
-  for a manual install when the platform refuses (see [Install](#install)).
+  for a manual install when the platform refuses (see [Install](#install)). Every entry has a
+  **Beta** button for its pre-releases, and the APKs the installed apps have overtaken are deleted
+  from **Downloads**.
 - **EVSuite theme**: dark Material 3 on the shared `ev_*` colour and spacing
   tokens, with the suite's 72 dp touch target. Dark is imposed rather than
   following the system: the screen faces the driver at night, and a light

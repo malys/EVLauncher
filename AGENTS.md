@@ -60,7 +60,13 @@ Current surface: `QUERY_ALL_PACKAGES` (drawer), `ACCESS_NETWORK_STATE` +
 `ACCESS_WIFI_STATE` (system-info page, read-only, never SSID/BSSID/MAC), `INTERNET` only for
 the Catalogue's release checks and downloads, and `CAR_ENERGY` + `CAR_VENDOR_EXTENSION` for the
 read-only vehicle page. The manager uses fixed GitHub repositories and fails closed on URL,
-identity or signature. It follows the stable/offline releases of all five suite applications.
+identity or signature. Every entry follows the stable releases, plus its pre-releases when its Beta
+button is on.
+
+`WRITE_EXTERNAL_STORAGE` (API 28 only, asked for when the Catalogue opens) backs `DownloadsCleaner`:
+it deletes from public Downloads only APKs of installed catalogue packages, older than the installed
+version code or identical to the installed file. An equal code alone is not enough: MG4 Radio never
+changes its own.
 
 `CHANGE_COMPONENT_ENABLED_STATE` (signature-level) backs Dealer/Service mode on the EVSuite screen: it disables or
 re-enables the other suite packages, never the launcher itself, and a refusal is shown to the driver. Unproven on

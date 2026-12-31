@@ -71,6 +71,13 @@ android.permission.CHANGE_COMPONENT_ENABLED_STATE
 # "installation is always manual"; without the grant the manual export path is unchanged.
 android.permission.INSTALL_PACKAGES
 
+# --- Catalogue, Downloads clean-up ---
+# Runtime permission, maxSdkVersion 28, asked for when the Catalogue opens. Deletes only APKs in
+# the public Downloads folder whose package is in the fixed catalogue and installed, and which are
+# older than the installed app or the installed file itself. Refused: nothing is deleted and the
+# Catalogue says so. Owner choice 2026-12-31.
+android.permission.WRITE_EXTERNAL_STORAGE
+
 # --- Deliberately NOT allowed ---
 # CAR_SPEED, CAR_EXTERIOR_ENVIRONMENT, CONTROL_CAR_CLIMATE, CAR_MILEAGE, CAR_ENERGY_PORTS,
 # CAR_TIRES — held by EVChargePilot or by nobody in the suite, and not here. The metrics

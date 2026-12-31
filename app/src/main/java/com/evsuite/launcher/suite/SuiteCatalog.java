@@ -17,6 +17,9 @@ final class SuiteCatalog {
     static final String UNSTABLE_SUFFIX = ".unstable";
     private static final String PREFS = "suite_manager";
     private static final String KEY_BETA = "beta_packages";
+    private static final String KEY_BETA_OFF = "beta_packages_off";
+    /** 360 Camera has published nothing but prereleases since 0.9: off would hide its updates. */
+    private static final String BETA_BY_DEFAULT = OnlineSuiteRepository.CAMERA;
 
     static final String AOSP_TEST_SIGNER =
             "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8";
@@ -24,6 +27,7 @@ final class SuiteCatalog {
     static List<SuiteAppState> apps() {
         List<SuiteAppState> apps = new ArrayList<>();
         apps.add(new SuiteAppState("EVTasker", "com.evsuite.tasker"));
+        apps.add(new SuiteAppState("EVChargePilot", "com.evsuite.chargepilot"));
         apps.add(new SuiteAppState("EVABRPUploader", "com.evsuite.abrp"));
         apps.add(new SuiteAppState("EVSwipe", "com.evsuite.swipe"));
         apps.add(new SuiteAppState("EVLauncher", "com.evsuite.launcher"));
@@ -37,16 +41,27 @@ final class SuiteCatalog {
         return apps;
     }
 
-    /** Each stable suite entry in {@code betaOn} is followed by its unstable build. */
+    /**
+     * Marks the entries in {@code betaOn}. A suite entry is followed by its unstable build; a
+     * third-party one stays a single row, since its betas replace the installed app.
+     */
     static List<SuiteAppState> apps(Set<String> betaOn) {
         List<SuiteAppState> out = new ArrayList<>();
         for (SuiteAppState app : apps()) {
             out.add(app);
             if (!app.canOfferBeta() || !betaOn.contains(app.packageName)) continue;
             app.betaEnabled = true;
-            out.add(new SuiteAppState(app.name, app.packageName + UNSTABLE_SUFFIX, null, true));
+            if (app.thirdPartySigner == null) {
+                out.add(new SuiteAppState(app.name, app.packageName + UNSTABLE_SUFFIX, null, true));
+            }
         }
         return out;
+    }
+
+    static Set<String> packageNames() {
+        Set<String> names = new HashSet<>();
+        for (SuiteAppState app : apps()) names.add(app.packageName);
+        return names;
     }
 
     static SharedPreferences prefs(Context context) {
@@ -54,15 +69,23 @@ final class SuiteCatalog {
     }
 
     static Set<String> betaPackages(Context context) {
-        return new HashSet<>(prefs(context)
-                .getStringSet(KEY_BETA, new HashSet<>()));
+        return betaPackages(prefs(context).getStringSet(KEY_BETA, new HashSet<>()),
+                prefs(context).getStringSet(KEY_BETA_OFF, new HashSet<>()));
+    }
+
+    static Set<String> betaPackages(Set<String> on, Set<String> off) {
+        Set<String> out = new HashSet<>(on);
+        if (!off.contains(BETA_BY_DEFAULT)) out.add(BETA_BY_DEFAULT);
+        return out;
     }
 
     static void setBeta(Context context, String packageName, boolean on) {
         Set<String> betaOn = betaPackages(context);
-        if (on) betaOn.add(packageName); else betaOn.remove(packageName);
+        Set<String> betaOff = new HashSet<>(prefs(context).getStringSet(KEY_BETA_OFF, new HashSet<>()));
+        if (on) { betaOn.add(packageName); betaOff.remove(packageName); }
+        else { betaOn.remove(packageName); betaOff.add(packageName); }
         prefs(context).edit()
-                .putStringSet(KEY_BETA, betaOn).apply();
+                .putStringSet(KEY_BETA, betaOn).putStringSet(KEY_BETA_OFF, betaOff).apply();
     }
 
     static List<SuiteAppState> installed(Context context) {

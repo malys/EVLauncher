@@ -135,6 +135,9 @@
     <string name="suite_beta_on">Beta: sí</string>
     <string name="suite_beta_off">Beta: no</string>
     <string name="suite_beta_warning">Versión preliminar, se instala junto a la app estable</string>
+    <string name="suite_beta_replaces">Se ofrecen versiones preliminares, que sustituyen la app instalada</string>
+    <string name="suite_downloads_cleaned">APK obsoletas eliminadas de Descargas: %1$d</string>
+    <string name="suite_downloads_refused">Acceso al almacenamiento denegado: las APK obsoletas siguen en Descargas</string>
     <string name="metric_cpu_temp">Temperatura CPU</string>
     <string name="metric_wifi_signal">Señal Wi-Fi</string>
     <string name="metric_throughput">Tráfico de red</string>

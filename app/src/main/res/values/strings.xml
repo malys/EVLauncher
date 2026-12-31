@@ -125,6 +125,9 @@
     <string name="suite_beta_on">Beta: on</string>
     <string name="suite_beta_off">Beta: off</string>
     <string name="suite_beta_warning">Pre-release, installs next to the stable app</string>
+    <string name="suite_beta_replaces">Pre-releases are offered and replace the installed app</string>
+    <string name="suite_downloads_cleaned">Obsolete APKs deleted from Downloads: %1$d</string>
+    <string name="suite_downloads_refused">Storage access refused: obsolete APKs stay in Downloads</string>
     <string name="suite_update_available">Update %1$s → %2$s</string>
     <string name="suite_update_downloaded">Update %1$s → %2$s · downloaded</string>
     <string name="suite_ready_to_install">Available to download · %1$s</string>

@@ -53,6 +53,10 @@ helps; a working exploit is not required.
   it exports through Android's document picker for a manual install in Files, as before.
   Private temporary APKs are deleted after success, failure and cancellation; one that waits for
   its confirmation stays until it is installed or a newer release replaces it.
+- **Only overtaken catalogue APKs are deleted from public Downloads (owner choice 2026-12-31).** The
+  package must be in the fixed catalogue and installed, and the file older than the installed
+  version code or identical to the installed file. It needs `WRITE_EXTERNAL_STORAGE`, a runtime
+  permission declared for API 28 only; refused, nothing is deleted.
 - **The remote version string never reaches a path raw.** It is reduced to `[a-z0-9._-]`
   before becoming a file name, and there is a unit test for `../../etc/passwd`.
 - **The previous third-party update server is gone.** Earlier versions fetched a manifest
