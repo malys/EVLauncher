@@ -38,10 +38,17 @@
     <string name="suite_install_done">%1$s instalado.</string>
     <string name="suite_auto_install_help">Al confirmar, la actualización se instala directamente. Si el vehículo la rechaza, el APK se guarda para instalarlo a mano.</string>
     <string name="suite_manual_install_help">La instalación siempre es manual. Estaciona el vehículo, abre Archivos, selecciona el APK descargado, revisa el nombre y los permisos y toca Instalar. Los APK temporales de EVSuite se eliminan automáticamente.</string>
-    <string name="service_mode_on">Modo taller: desactivar apps</string>
-    <string name="service_mode_off">Modo taller: activar apps</string>
-    <string name="service_mode_enabled">Modo taller ACTIVO — apps EVSuite desactivadas</string>
-    <string name="service_mode_disabled">Modo taller INACTIVO — apps EVSuite activadas</string>
-    <string name="service_mode_refused">Rechazado: esta versión no puede modificar otras apps</string>
-    <string name="service_mode_app_disabled">Desactivada (modo taller)</string>
+    <string name="garage_mode_enter">Modo taller: activar</string>
+    <string name="garage_mode_leave">Modo taller: salir</string>
+    <string name="garage_mode_on">Modo taller solicitado</string>
+    <string name="garage_mode_off">Saliendo del modo taller</string>
+    <string name="garage_mode_still_on">Modo taller activo: las apps MG4 están en pausa. Salga desde el Catálogo.</string>
+    <string name="garage_mode_no_app">Ninguna otra app puede recibir la solicitud.</string>
+    <string name="garage_mode_enable_refused">Rechazado: esta versión no puede reactivar una app desactivada</string>
+    <string name="garage_answer_on">en modo taller</string>
+    <string name="garage_answer_off">activa</string>
+    <string name="garage_answer_none">sin respuesta</string>
+    <string name="garage_answer_waiting">esperando…</string>
+    <string name="garage_answer_unsupported">no compatible, actualice la app</string>
+    <string name="suite_app_disabled">Desactivada</string>
 </resources>

@@ -49,9 +49,9 @@
     <uses-permission android:name="android.car.permission.CAR_ENERGY" />
     <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
 
-    <!-- Service mode only: lets the EVSuite screen disable/re-enable the OTHER EVSuite apps in one
-         tap. Signature-level — on a build not signed with the suite key the call is refused and the
-         driver is told. Never applied to this launcher itself. See ServiceMode.java. -->
+    <!-- Leaving Garage mode only: re-enables a catalogue app that 2.14.0 or older left disabled.
+         Nothing is disabled any more. Signature-level: refused, and said, on another build.
+         See GarageMode.java. -->
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"
         tools:ignore="ProtectedPermissions" />
 
@@ -105,6 +105,17 @@
             android:exported="false"
             android:screenOrientation="landscape"
             android:theme="@style/Theme.EVLauncher.Drawer" />
+
+        <!-- Garage mode shared by the MG4 apps (MG4Control#346). Open to any app: it only sets this
+             launcher's own flag and is never forwarded. -->
+        <receiver
+            android:name=".suite.GarageModeReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="mg4.intent.action.GARAGE_MODE" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

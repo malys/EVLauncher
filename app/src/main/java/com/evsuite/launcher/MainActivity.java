@@ -2,10 +2,12 @@ package com.evsuite.launcher;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.evsuite.launcher.suite.GarageMode;
 import com.evsuite.launcher.suite.SuiteAutoDownload;
 
 /**
@@ -39,6 +41,11 @@ public class MainActivity extends AppCompatActivity {
         pager.post(() -> updateIndicator(pager.getCurrentItem()));
 
         SuiteAutoDownload.start(this);
+        // Said at each start of the home screen: nothing else shows it there, and a forgotten
+        // Garage mode leaves every automation off.
+        if (savedInstanceState == null && GarageMode.isOn(this)) {
+            Toast.makeText(this, R.string.garage_mode_still_on, Toast.LENGTH_LONG).show();
+        }
     }
 
     /** Highlights the bar of the current page and shrinks the others (SAIC-style pagination). */

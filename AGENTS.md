@@ -68,9 +68,11 @@ it deletes from public Downloads only APKs of installed catalogue packages, olde
 version code or identical to the installed file. An equal code alone is not enough: MG4 Radio never
 changes its own.
 
-`CHANGE_COMPONENT_ENABLED_STATE` (signature-level) backs Dealer/Service mode on the EVSuite screen: it disables or
-re-enables the other suite packages, never the launcher itself, and a refusal is shown to the driver. Unproven on
-the vehicle until the launcher's signing key is confirmed to grant it.
+**Garage mode** (`GarageMode`, protocol of MG4Control#346) replaced Dealer/Service mode: the Catalogue button asks
+every app that declares `mg4.intent.action.GARAGE_MODE` and shows each answer. Only a driver's tap sends; a received
+request sets this launcher's own flag and is never forwarded. No app is disabled, so third-party apps are asked like
+the others. `CHANGE_COMPONENT_ENABLED_STATE` (signature-level) stays only to re-enable an app that 2.14.0 or older
+left disabled.
 
 The two car permissions are the minimum for the vehicle values the metrics page can show, and
 neither permits a write. `CAR_SPEED`, `CAR_EXTERIOR_ENVIRONMENT` and `CONTROL_CAR_CLIMATE`

@@ -56,7 +56,7 @@ public final class SuiteAutoDownload {
     }
 
     private static synchronized void request(Context context, ConnectivityManager network) {
-        if (running || SystemClock.elapsedRealtime() < nextAtMs) return;
+        if (running || GarageMode.isOn(context) || SystemClock.elapsedRealtime() < nextAtMs) return;
         running = true;
         EXECUTOR.execute(() -> {
             boolean complete = false;
@@ -85,6 +85,7 @@ public final class SuiteAutoDownload {
             if (app.action != SuiteAppState.Action.UPDATE || app.downloaded
                     || REJECTED.contains(app.downloadUrl)) continue;
             // Wi-Fi may have gone during the previous file; the next one must not use mobile data.
+            if (GarageMode.isOn(context)) return false;
             if (!isWifiWithInternet(network.getNetworkCapabilities(network.getActiveNetwork()))) return false;
             SuiteDownload result = SuiteRepository.download(context, app);
             if (result.failure == SuiteDownload.Failure.REJECTED) REJECTED.add(app.downloadUrl);

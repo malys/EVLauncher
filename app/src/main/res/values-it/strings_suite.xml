@@ -38,10 +38,17 @@
     <string name="suite_install_done">%1$s installato.</string>
     <string name="suite_auto_install_help">Confermando, l’aggiornamento si installa direttamente. Se l’auto lo rifiuta, l’APK viene salvato per l’installazione manuale.</string>
     <string name="suite_manual_install_help">L’installazione è sempre manuale. Parcheggia il veicolo, apri File, seleziona l’APK scaricato, controlla nome e autorizzazioni e tocca Installa. Gli APK EVSuite temporanei vengono eliminati automaticamente.</string>
-    <string name="service_mode_on">Modalità officina: disattiva app</string>
-    <string name="service_mode_off">Modalità officina: attiva app</string>
-    <string name="service_mode_enabled">Modalità officina ATTIVA — app EVSuite disattivate</string>
-    <string name="service_mode_disabled">Modalità officina SPENTA — app EVSuite attivate</string>
-    <string name="service_mode_refused">Rifiutato: questa build non può modificare altre app</string>
-    <string name="service_mode_app_disabled">Disattivata (modalità officina)</string>
+    <string name="garage_mode_enter">Modalità officina: attiva</string>
+    <string name="garage_mode_leave">Modalità officina: esci</string>
+    <string name="garage_mode_on">Modalità officina richiesta</string>
+    <string name="garage_mode_off">Uscita dalla modalità officina</string>
+    <string name="garage_mode_still_on">Modalità officina attiva: le app MG4 sono in pausa. Uscire dal Catalogo.</string>
+    <string name="garage_mode_no_app">Nessun\'altra app può ricevere la richiesta.</string>
+    <string name="garage_mode_enable_refused">Rifiutato: questa build non può riattivare un\'app disattivata</string>
+    <string name="garage_answer_on">in modalità officina</string>
+    <string name="garage_answer_off">attiva</string>
+    <string name="garage_answer_none">nessuna risposta</string>
+    <string name="garage_answer_waiting">in attesa…</string>
+    <string name="garage_answer_unsupported">non supportata, aggiornare l\'app</string>
+    <string name="suite_app_disabled">Disattivata</string>
 </resources>

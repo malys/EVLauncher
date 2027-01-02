@@ -44,7 +44,7 @@ public final class SuiteManagerActivity extends AppCompatActivity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private RecyclerView list;
     private TextView repositoryStatus;
-    private TextView serviceButton;
+    private TextView garageButton;
     private File pendingApk;
     private final ActivityResultLauncher<String> saveApk = registerForActivityResult(
             new ActivityResultContracts.CreateDocument(APK_MIME),
@@ -64,8 +64,8 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         list.setLayoutManager(new LinearLayoutManager(this));
         findViewById(R.id.suite_back_button).setOnClickListener(v -> finish());
         findViewById(R.id.suite_refresh_button).setOnClickListener(v -> refresh());
-        serviceButton = findViewById(R.id.suite_service_button);
-        serviceButton.setOnClickListener(v -> toggleServiceMode());
+        garageButton = findViewById(R.id.suite_garage_button);
+        garageButton.setOnClickListener(v -> toggleGarageMode());
         if (savedInstanceState != null) {
             String path = savedInstanceState.getString(STATE_PENDING_APK);
             if (path != null) pendingApk = new File(path);
@@ -74,6 +74,12 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         if (savedInstanceState == null && DownloadsCleaner.supported() && !DownloadsCleaner.allowed(this)) {
             askStorage.launch(DownloadsCleaner.PERMISSION);
         }
+    }
+
+    /** Another app may have changed it while this screen was behind. */
+    @Override protected void onResume() {
+        super.onResume();
+        showGarageState();
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -95,8 +101,7 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         if (isFinishing() || isDestroyed()) return;
         repositoryStatus.setText(cleaned > 0 ? getString(R.string.suite_downloads_cleaned, cleaned)
                 : getString(R.string.suite_online_ready));
-        serviceButton.setText(ServiceMode.isActive(this)
-                ? R.string.service_mode_off : R.string.service_mode_on);
+        showGarageState();
         list.setAdapter(new SuiteAppAdapter(apps, new SuiteAppAdapter.Listener() {
             @Override public void onAction(SuiteAppState app) { SuiteManagerActivity.this.onAction(app); }
             @Override public void onBeta(SuiteAppState app) {
@@ -106,14 +111,64 @@ public final class SuiteManagerActivity extends AppCompatActivity {
         }));
     }
 
-    private void toggleServiceMode() {
-        boolean disable = !ServiceMode.isActive(this);
-        ServiceMode.Result r = ServiceMode.apply(this, disable);
-        // A refusal is never silent: without the signature permission nothing changed.
-        Toast.makeText(this, r.refused > 0 ? getString(R.string.service_mode_refused)
-                : getString(disable ? R.string.service_mode_enabled : R.string.service_mode_disabled),
-                Toast.LENGTH_LONG).show();
+    private boolean garageActive() {
+        return GarageMode.isOn(this) || GarageMode.anyLeftDisabled(this);
+    }
+
+    private void showGarageState() {
+        garageButton.setText(garageActive() ? R.string.garage_mode_leave : R.string.garage_mode_enter);
+    }
+
+    /** Asks every MG4 app to follow, and shows what each one answered. */
+    private void toggleGarageMode() {
+        boolean enter = !garageActive();
+        GarageMode.set(this, enter);
+        if (!enter && GarageMode.enableLeftDisabled(this) > 0) {
+            Toast.makeText(this, R.string.garage_mode_enable_refused, Toast.LENGTH_LONG).show();
+        }
+        java.util.Map<String, Integer> states = new java.util.LinkedHashMap<>();
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(enter ? R.string.garage_mode_on : R.string.garage_mode_off)
+                .setMessage("")
+                .setPositiveButton(android.R.string.ok, null)
+                .create();
+        states.putAll(GarageMode.request(this, enter ? GarageMode.ENTER : GarageMode.EXIT,
+                (packageName, state) -> {
+                    states.put(packageName, state);
+                    if (dialog.isShowing()) dialog.setMessage(garageAnswers(states));
+                }));
+        dialog.show();
+        dialog.setMessage(garageAnswers(states));
         refresh();
+    }
+
+    private String garageAnswers(java.util.Map<String, Integer> states) {
+        if (states.isEmpty()) return getString(R.string.garage_mode_no_app);
+        StringBuilder text = new StringBuilder();
+        for (java.util.Map.Entry<String, Integer> app : states.entrySet()) {
+            if (text.length() > 0) text.append('\n');
+            text.append(appLabel(app.getKey())).append(": ").append(getString(garageAnswer(app.getValue())));
+        }
+        return text.toString();
+    }
+
+    private CharSequence appLabel(String packageName) {
+        try {
+            return getPackageManager().getApplicationLabel(
+                    getPackageManager().getApplicationInfo(packageName, 0));
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return packageName;
+        }
+    }
+
+    private static int garageAnswer(int state) {
+        switch (state) {
+            case GarageMode.ON: return R.string.garage_answer_on;
+            case GarageMode.OFF: return R.string.garage_answer_off;
+            case GarageMode.WAITING: return R.string.garage_answer_waiting;
+            case GarageMode.UNSUPPORTED: return R.string.garage_answer_unsupported;
+            default: return R.string.garage_answer_none;
+        }
     }
 
     private void onAction(SuiteAppState app) {

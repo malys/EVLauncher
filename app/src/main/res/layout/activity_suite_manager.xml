@@ -30,7 +30,7 @@
             android:textSize="@dimen/drawer_title_size"
             android:textStyle="bold" />
         <TextView
-            android:id="@+id/suite_service_button"
+            android:id="@+id/suite_garage_button"
             style="@style/Widget.EV.HeaderButton"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/touch_target"

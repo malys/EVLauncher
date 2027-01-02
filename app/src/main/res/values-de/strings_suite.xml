@@ -38,10 +38,17 @@
     <string name="suite_install_done">%1$s installiert.</string>
     <string name="suite_auto_install_help">Bestätigen installiert das Update direkt. Lehnt das Fahrzeug ab, wird die APK für eine manuelle Installation gespeichert.</string>
     <string name="suite_manual_install_help">Die Installation erfolgt immer manuell. Fahrzeug parken, Dateien öffnen, die heruntergeladene APK auswählen, App-Name und Berechtigungen prüfen und Installieren antippen. Temporäre EVSuite-APKs werden automatisch gelöscht.</string>
-    <string name="service_mode_on">Werkstattmodus: Apps deaktivieren</string>
-    <string name="service_mode_off">Werkstattmodus: Apps aktivieren</string>
-    <string name="service_mode_enabled">Werkstattmodus AN — EVSuite-Apps deaktiviert</string>
-    <string name="service_mode_disabled">Werkstattmodus AUS — EVSuite-Apps aktiviert</string>
-    <string name="service_mode_refused">Abgelehnt: Dieser Build darf andere Apps nicht ändern</string>
-    <string name="service_mode_app_disabled">Deaktiviert (Werkstattmodus)</string>
+    <string name="garage_mode_enter">Werkstattmodus: ein</string>
+    <string name="garage_mode_leave">Werkstattmodus: beenden</string>
+    <string name="garage_mode_on">Werkstattmodus angefordert</string>
+    <string name="garage_mode_off">Werkstattmodus wird beendet</string>
+    <string name="garage_mode_still_on">Werkstattmodus aktiv: MG4-Apps sind pausiert. Im Katalog beenden.</string>
+    <string name="garage_mode_no_app">Keine andere App kann die Anfrage empfangen.</string>
+    <string name="garage_mode_enable_refused">Abgelehnt: Dieser Build darf deaktivierte Apps nicht aktivieren</string>
+    <string name="garage_answer_on">im Werkstattmodus</string>
+    <string name="garage_answer_off">aktiv</string>
+    <string name="garage_answer_none">keine Antwort</string>
+    <string name="garage_answer_waiting">wartet…</string>
+    <string name="garage_answer_unsupported">nicht unterstützt, App aktualisieren</string>
+    <string name="suite_app_disabled">Deaktiviert</string>
 </resources>
