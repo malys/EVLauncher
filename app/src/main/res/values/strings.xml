@@ -168,8 +168,8 @@
     <string name="about_qr_description">QR code for the project repository</string>
     <string name="about_version_unknown">unknown</string>
     <string name="about_close">Close</string>
-    <string name="garage_mode_enter">Garage mode: on</string>
-    <string name="garage_mode_leave">Garage mode: leave</string>
+    <string name="garage_mode_enter">Turn on Garage mode</string>
+    <string name="garage_mode_leave">Leave Garage mode</string>
     <string name="garage_mode_on">Garage mode requested</string>
     <string name="garage_mode_off">Leaving Garage mode</string>
     <string name="garage_mode_still_on">Garage mode is on: MG4 apps are paused. Leave it in the Catalogue.</string>

@@ -38,7 +38,7 @@
     <string name="suite_install_done">%1$s installiert.</string>
     <string name="suite_auto_install_help">Bestätigen installiert das Update direkt. Lehnt das Fahrzeug ab, wird die APK für eine manuelle Installation gespeichert.</string>
     <string name="suite_manual_install_help">Die Installation erfolgt immer manuell. Fahrzeug parken, Dateien öffnen, die heruntergeladene APK auswählen, App-Name und Berechtigungen prüfen und Installieren antippen. Temporäre EVSuite-APKs werden automatisch gelöscht.</string>
-    <string name="garage_mode_enter">Werkstattmodus: ein</string>
+    <string name="garage_mode_enter">Werkstattmodus: einschalten</string>
     <string name="garage_mode_leave">Werkstattmodus: beenden</string>
     <string name="garage_mode_on">Werkstattmodus angefordert</string>
     <string name="garage_mode_off">Werkstattmodus wird beendet</string>
