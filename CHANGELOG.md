@@ -9,7 +9,7 @@ All notable changes to this project are documented here. Format follows
 ### Changed
 
 - **Garage mode replaces Service mode.** The Catalogue button now asks every MG4 app to pause
-  (broadcast `mg4.intent.action.GARAGE_MODE`, MG4Control#346) instead of disabling apps, and shows
+  (broadcast `garage.intent.action.GARAGE_MODE`, MG4Control#346) instead of disabling apps, and shows
   what each one answered. An installed app that cannot receive the request is named. Another MG4
   app can ask the launcher too: it then stops its background update downloads. A message at start
   says when the mode is still on.

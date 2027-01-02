@@ -113,7 +113,7 @@
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="mg4.intent.action.GARAGE_MODE" />
+                <action android:name="garage.intent.action.GARAGE_MODE" />
             </intent-filter>
         </receiver>
     </application>

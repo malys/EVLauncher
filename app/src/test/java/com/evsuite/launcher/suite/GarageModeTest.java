@@ -27,7 +27,7 @@ public class GarageModeTest {
 
     /** The names other developers rely on: a rename would silently cut this app off. */
     @Test public void thePublicProtocolIsPinned() throws Exception {
-        assertEquals("mg4.intent.action.GARAGE_MODE", GarageMode.ACTION);
+        assertEquals("garage.intent.action.GARAGE_MODE", GarageMode.ACTION);
         assertEquals("command", GarageMode.EXTRA_COMMAND);
         assertEquals("from", GarageMode.EXTRA_FROM);
         assertEquals(0, GarageMode.NO_ANSWER);

@@ -19,7 +19,7 @@ import java.util.Map;
  * the driver only, and can be asked: a received request is never forwarded.
  */
 public final class GarageMode {
-    static final String ACTION = "mg4.intent.action.GARAGE_MODE";
+    static final String ACTION = "garage.intent.action.GARAGE_MODE";
     static final String EXTRA_COMMAND = "command";
     static final String EXTRA_FROM = "from";
     static final String ENTER = "enter";

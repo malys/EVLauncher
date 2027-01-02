@@ -69,7 +69,7 @@ version code or identical to the installed file. An equal code alone is not enou
 changes its own.
 
 **Garage mode** (`GarageMode`, protocol of MG4Control#346) replaced Dealer/Service mode: the Catalogue button asks
-every app that declares `mg4.intent.action.GARAGE_MODE` and shows each answer. Only a driver's tap sends; a received
+every app that declares `garage.intent.action.GARAGE_MODE` and shows each answer. Only a driver's tap sends; a received
 request sets this launcher's own flag and is never forwarded. No app is disabled, so third-party apps are asked like
 the others. `CHANGE_COMPONENT_ENABLED_STATE` (signature-level) stays only to re-enable an app that 2.14.0 or older
 left disabled.
